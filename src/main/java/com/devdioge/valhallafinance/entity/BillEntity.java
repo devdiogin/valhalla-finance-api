@@ -20,7 +20,7 @@ public class BillEntity {
     @Column(nullable = false)
     private LocalDate duoDate;
     @Column(nullable = false)
-    private BigDecimal value;
+    private BigDecimal amount;
     private LocalDate paymentDate;
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
@@ -30,5 +30,5 @@ public class BillEntity {
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private CustomerEntity customerEntity;
+    private CustomerEntity customer;
 }

@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "customer")
 @Data
@@ -22,4 +25,7 @@ public class CustomerEntity {
     @Column(nullable = false)
     private String phone;
     private String email;
+
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    private List<BillEntity> billings = new ArrayList<>();
 }

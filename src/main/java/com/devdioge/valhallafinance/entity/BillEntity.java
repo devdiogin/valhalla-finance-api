@@ -1,5 +1,7 @@
 package com.devdioge.valhallafinance.entity;
 
+import com.devdioge.valhallafinance.enums.BillingStatus;
+import com.devdioge.valhallafinance.enums.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -7,8 +7,8 @@ import java.util.Optional;
 
 public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> {
 
-    Optional<CustomerEntity> findByName(String name);
-    Optional<CustomerEntity> findByLegalRepresentative(String legalRepresentative);
+    Optional<CustomerEntity> findByNameContainingIgnoreCase(String name);
+    Optional<CustomerEntity> findByLegalRepresentativeContainingIgnoreCase(String legalRepresentative);
     Optional<CustomerEntity> findByPhone(String phone);
 
 }

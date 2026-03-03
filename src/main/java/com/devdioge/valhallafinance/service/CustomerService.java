@@ -9,9 +9,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
 @Service
 public class CustomerService {
 
@@ -49,10 +46,7 @@ public class CustomerService {
     // Buscar Cliente por nome
     @Transactional(readOnly = true)
     public CustomerDto findByName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome não pode ser vazio");
-        }
-        return customerRepository.findByName(name)
+        return customerRepository.findByNameContainingIgnoreCase(name)
                 .map(this::toDto)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com nome: " + name));
     }
@@ -60,10 +54,7 @@ public class CustomerService {
     // Buscar Cliente por Responsavel
     @Transactional(readOnly = true)
     public CustomerDto findByLegalRepresentative(String legalRepresentative) {
-        if (legalRepresentative == null || legalRepresentative.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome do responsável não pode ser vazio");
-        }
-        return customerRepository.findByLegalRepresentative(legalRepresentative)
+        return customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative)
                 .map(this::toDto)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com responsável: " + legalRepresentative));
     }

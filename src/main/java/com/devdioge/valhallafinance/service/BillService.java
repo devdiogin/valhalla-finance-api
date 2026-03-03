@@ -44,12 +44,14 @@ public class BillService {
     }
 
     // Buscar faturamento por Status
+    @Transactional(readOnly = true)
     public List<BillDto> findByStatus(BillingStatus status) {
         return billRepository.findByStatus(status)
                 .stream().map(this::toDto).toList();
     }
 
     // Buscar faturamento por Data de Vencimento
+    @Transactional(readOnly = true)
     public List<BillDto> findByDueDate(LocalDate dueDate) {
         return billRepository.findByDueDate(dueDate)
                 .stream().map(this::toDto).toList();

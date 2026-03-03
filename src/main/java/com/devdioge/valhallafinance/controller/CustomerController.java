@@ -19,27 +19,32 @@ public class CustomerController {
     @Autowired
     private CustomerService customerService;
 
+    // Buscar todos Clientes
     @GetMapping
     public Page<CustomerDto> findAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         return customerService.findAll(pageable);
     }
 
-    @GetMapping("/{id}")
+    // Buscar Cliente por id
+    @GetMapping("/id/{id}")
     public CustomerDto findById(@PathVariable Long id) {
         return customerService.findById(id);
     }
 
-    @GetMapping("/{name}")
+    // Buscar Cliente por nome
+    @GetMapping("/name/{name}")
     public CustomerDto findByName(@PathVariable String name) {
         return customerService.findByName(name);
     }
 
-    @GetMapping("/{legalRepresentative}")
+    // Buscar Cliente por Responsavel
+    @GetMapping("/legal-representative/{legalRepresentative}")
     public CustomerDto findByLegalRepresentative(@PathVariable String legalRepresentative) {
         return customerService.findByLegalRepresentative(legalRepresentative);
     }
 
-    @GetMapping("/{phone}")
+    // Buscar Cliente por telefone
+    @GetMapping("/phone/{phone}")
     public CustomerDto findByPhone(@PathVariable String phone) {
         return customerService.findByPhone(phone);
     }

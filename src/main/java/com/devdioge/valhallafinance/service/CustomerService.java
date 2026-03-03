@@ -31,7 +31,7 @@ public class CustomerService {
         );
     }
 
-    // Buscar Listar todos Clientes
+    // Buscar todos Clientes
     @Transactional(readOnly = true)
     public Page<CustomerDto> findAll(Pageable pageable) {
        return customerRepository.findAll(pageable)

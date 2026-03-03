@@ -20,7 +20,7 @@ public class BillEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(nullable = false)
-    private LocalDate duoDate;
+    private LocalDate dueDate;
     @Column(nullable = false)
     private BigDecimal amount;
     private LocalDate paymentDate;

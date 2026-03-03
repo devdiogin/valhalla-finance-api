@@ -6,5 +6,5 @@ import com.devdioge.valhallafinance.enums.PaymentMethod;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public record BillDto(Long id, LocalDate duoDate, BigDecimal amount, LocalDate paymentDate, BillingStatus status, PaymentMethod paymentMethod) {
+public record BillDto(Long id, LocalDate dueDate, BigDecimal amount, LocalDate paymentDate, BillingStatus status, PaymentMethod paymentMethod) {
 }

@@ -7,10 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/customer")
@@ -47,5 +44,11 @@ public class CustomerController {
     @GetMapping("/phone/{phone}")
     public CustomerDto findByPhone(@PathVariable String phone) {
         return customerService.findByPhone(phone);
+    }
+
+    // Inserir novo Cliente
+    @PostMapping
+    public CustomerDto create(@RequestBody CustomerDto dto) {
+        return customerService.create(dto);
     }
 }

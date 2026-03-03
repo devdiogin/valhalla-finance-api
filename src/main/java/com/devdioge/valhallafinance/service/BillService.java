@@ -2,9 +2,11 @@ package com.devdioge.valhallafinance.service;
 
 import com.devdioge.valhallafinance.dto.BillDto;
 import com.devdioge.valhallafinance.entity.BillEntity;
+import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.repository.BillRepository;
+import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +19,9 @@ public class BillService {
 
     @Autowired
     private BillRepository billRepository;
+
+    @Autowired
+    private CustomerRepository customerRepository;
 
     // Conversor Entity -> DTO
     private BillDto toDto(BillEntity entity) {
@@ -34,7 +39,6 @@ public class BillService {
         return billRepository.findByCustomerId(id)
                 .stream().map(this::toDto).toList();
     }
-
 
     // Buscar faturamento por Metodo de pagamento
     @Transactional(readOnly = true)
@@ -55,5 +59,22 @@ public class BillService {
     public List<BillDto> findByDueDate(LocalDate dueDate) {
         return billRepository.findByDueDate(dueDate)
                 .stream().map(this::toDto).toList();
+    }
+
+    // Criar faturamento pelo id da pessoa
+    @Transactional
+    public BillDto create(Long id, BillDto dto) {
+        CustomerEntity customerEntity = customerRepository.findById(id).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        BillEntity entity = new BillEntity();
+
+        entity.setDueDate(dto.dueDate());
+        entity.setAmount(dto.amount());
+        entity.setPaymentDate(dto.paymentDate());
+        entity.setStatus(dto.status());
+        entity.setPaymentMethod(dto.paymentMethod());
+        entity.setCustomer(customerEntity);
+
+        BillEntity saved = billRepository.save(entity);
+        return toDto(saved);
     }
 }

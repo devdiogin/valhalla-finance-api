@@ -5,10 +5,7 @@ import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -42,5 +39,11 @@ public class BillController {
     @GetMapping("/due-date/{dueDate}")
     public List<BillDto> findByDueDate(@PathVariable LocalDate dueDate) {
         return billService.findByDueDate(dueDate);
+    }
+
+    // Criar faturamento pelo id da pessoa
+    @PostMapping("/{id}/billings")
+    public BillDto create(@PathVariable Long id, @RequestBody BillDto dto) {
+        return billService.create(id, dto);
     }
 }

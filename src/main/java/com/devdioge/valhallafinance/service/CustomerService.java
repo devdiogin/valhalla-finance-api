@@ -75,4 +75,18 @@ public class CustomerService {
                 .map(this::toDto)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com telefone: " + phone));
     }
+
+    // Inserir novo Cliente
+    @Transactional
+    public CustomerDto create(CustomerDto dto) {
+        CustomerEntity entity = new CustomerEntity ();
+        entity.setName(dto.name());
+        entity.setLegalRepresentative(dto.legalRepresentative());
+        entity.setLegalRepresentativeDocument(dto.legalRepresentativeDocument());
+        entity.setPhone(dto.phone());
+        entity.setEmail(dto.email());
+
+        CustomerEntity saved = customerRepository.save(entity);
+        return toDto(saved);
+    }
 }

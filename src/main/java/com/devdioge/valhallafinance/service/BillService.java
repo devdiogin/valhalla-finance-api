@@ -92,4 +92,13 @@ public class BillService {
         BillEntity saved = billRepository.save(entity);
         return toDto(saved);
     }
+
+    // Deletar faturamento
+    @Transactional
+    public BillDto delete(Long id) {
+        BillEntity entity = billRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        billRepository.delete(entity);
+        return toDto(entity);
+    }
 }

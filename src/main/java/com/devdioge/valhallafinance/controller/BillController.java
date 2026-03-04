@@ -52,4 +52,10 @@ public class BillController {
     public BillDto update(@PathVariable Long id, @RequestBody BillDto dto) {
         return billService.update(id, dto);
     }
+
+    // Deletar Faturamento
+    @DeleteMapping("/{id}")
+    public BillDto delete(@PathVariable Long id) {
+        return billService.delete(id);
+    }
 }

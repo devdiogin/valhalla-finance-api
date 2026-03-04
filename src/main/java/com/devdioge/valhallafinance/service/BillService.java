@@ -8,6 +8,7 @@ import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -100,5 +101,22 @@ public class BillService {
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
         billRepository.delete(entity);
         return toDto(entity);
+    }
+
+    // Função para geração automaticamente das faturas
+    @Scheduled(cron = "0 0 2 * * ?") // todo dia ás 2h
+    @Transactional
+    public void generationNextBills() {
+        List<BillEntity> billList = billRepository.findByDueDate(LocalDate.now());
+        for (var bill : billList) {
+            BillEntity newBill = new BillEntity();
+            bill.setDueDate(newBill.getDueDate().plusMonths(1));
+            bill.setAmount(newBill.getAmount());
+            bill.setPaymentDate(newBill.getPaymentDate());
+            bill.setStatus(BillingStatus.PENDING);
+            bill.setPaymentMethod(newBill.getPaymentMethod());
+
+            billRepository.save(newBill);
+        }
     }
 }

@@ -64,7 +64,8 @@ public class BillService {
     // Criar faturamento pelo id da pessoa
     @Transactional
     public BillDto create(Long id, BillDto dto) {
-        CustomerEntity customerEntity = customerRepository.findById(id).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        CustomerEntity customerEntity = customerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
         BillEntity entity = new BillEntity();
 
         entity.setDueDate(dto.dueDate());
@@ -73,6 +74,20 @@ public class BillService {
         entity.setStatus(dto.status());
         entity.setPaymentMethod(dto.paymentMethod());
         entity.setCustomer(customerEntity);
+
+        BillEntity saved = billRepository.save(entity);
+        return toDto(saved);
+    }
+
+    // Atualiza Dados do faturamento
+    @Transactional
+    public BillDto update(Long id, BillDto dto) {
+        BillEntity entity = billRepository.getReferenceById(id);
+        entity.setDueDate(dto.dueDate());
+        entity.setAmount(dto.amount());
+        entity.setPaymentDate(dto.paymentDate());
+        entity.setPaymentMethod(dto.paymentMethod());
+        entity.setStatus(dto.status());
 
         BillEntity saved = billRepository.save(entity);
         return toDto(saved);

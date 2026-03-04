@@ -59,12 +59,26 @@ public class CustomerService {
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com responsável: " + legalRepresentative));
     }
 
+    // Buscar cliente por documento
+    public CustomerDto findByLegalRepresentativeDocument(String document) {
+        return customerRepository.findByLegalRepresentativeDocumentIgnoreCase(document)
+                .map(this::toDto)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com documento:" + document));
+    }
+
     // Buscar Cliente por telefone
     @Transactional(readOnly = true)
     public CustomerDto findByPhone(String phone) {
         return customerRepository.findByPhone(phone)
                 .map(this::toDto)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com telefone: " + phone));
+    }
+
+    // Buscar cliente por email
+    public CustomerDto findByEmail(String email) {
+        return customerRepository.findByEmailContainingIgnoreCase(email)
+                .map(this::toDto)
+                .orElseThrow(() -> new RuntimeException("CLiente não encontrado com email" + email));
     }
 
     // Inserir novo Cliente
@@ -79,5 +93,29 @@ public class CustomerService {
 
         CustomerEntity saved = customerRepository.save(entity);
         return toDto(saved);
+    }
+
+    // Atualizar dados do Cliente
+    @Transactional
+    public CustomerDto update(Long id, CustomerDto dto) {
+        CustomerEntity entity = customerRepository.getReferenceById(id);
+        entity.setName(dto.name());
+        entity.setLegalRepresentative(dto.legalRepresentative());
+        entity.setLegalRepresentativeDocument(dto.legalRepresentativeDocument());
+        entity.setPhone(dto.phone());
+        entity.setEmail(dto.email());
+
+        CustomerEntity saved = customerRepository.save(entity);
+        return toDto(saved);
+    }
+
+    // Deletar cliente
+    @Transactional
+    public CustomerDto delete(Long id) {
+        CustomerEntity entity = customerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado: " + id));
+        customerRepository.delete(entity);
+
+        return toDto(entity);
     }
 }

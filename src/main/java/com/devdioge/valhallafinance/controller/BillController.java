@@ -24,7 +24,7 @@ public class BillController {
     }
 
     // Buscar faturamento por Metodo de pagamento
-    @GetMapping("/method-payment/{paymentMethod}")
+    @GetMapping("/payment-method/{paymentMethod}")
     public List<BillDto> findByPaymentMethod(@PathVariable PaymentMethod paymentMethod) {
         return billService.findByPaymentMethod(paymentMethod);
     }
@@ -45,5 +45,11 @@ public class BillController {
     @PostMapping("/{id}/billings")
     public BillDto create(@PathVariable Long id, @RequestBody BillDto dto) {
         return billService.create(id, dto);
+    }
+
+    // Atualizar Dados do Faturamento
+    @PutMapping("/{id}")
+    public BillDto update(@PathVariable Long id, @RequestBody BillDto dto) {
+        return billService.update(id, dto);
     }
 }

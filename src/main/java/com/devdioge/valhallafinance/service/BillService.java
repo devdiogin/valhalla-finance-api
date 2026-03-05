@@ -135,7 +135,7 @@ public class BillService {
     @Transactional
     public void delete(Long id) {
         BillEntity entity = billRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Fatura com Id: " + id + "não encontrado"));
         billRepository.delete(entity);
         toDto(entity);
     }

@@ -49,7 +49,7 @@ public class BillService {
     @Transactional(readOnly = true)
     public List<BillDto> findByPaymentMethod(PaymentMethod paymentMethod) {
         if (!billRepository.existsByPaymentMethod(paymentMethod)) {
-            throw  new NoSuchElementException("faturas com Metodo de Pagamento: " + paymentMethod + " Não encontrado.");
+            throw new ElementNotFoundException("faturas com Metodo de Pagamento: " + paymentMethod + " Não encontrado.");
         }
         return billRepository.findByPaymentMethod(paymentMethod)
                 .stream().map(this::toDto).toList();
@@ -59,7 +59,7 @@ public class BillService {
     @Transactional(readOnly = true)
     public List<BillDto> findByStatus(BillingStatus status) {
         if (!billRepository.existsByStatus(status)) {
-            throw  new NoSuchElementException("faturas com Status: " + status + " Não encontrado.");
+            throw new ElementNotFoundException("faturas com Status: " + status + " Não encontrado.");
         }
         return billRepository.findByStatus(status)
                 .stream().map(this::toDto).toList();
@@ -69,7 +69,7 @@ public class BillService {
     @Transactional(readOnly = true)
     public List<BillDto> findByDueDate(LocalDate dueDate) {
         if (!billRepository.existsByDueDate(dueDate)) {
-            throw  new NoSuchElementException("faturas com Data de Vencimento: " + dueDate + " Não encontrada.");
+            throw new ElementNotFoundException("faturas com Data de Vencimento: " + dueDate + " Não encontrada.");
         }
         return billRepository.findByDueDate(dueDate)
                 .stream().map(this::toDto).toList();
@@ -79,7 +79,7 @@ public class BillService {
     @Transactional
     public BillDto create(Long id, BillDto dto) {
         CustomerEntity customerEntity = customerRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Cliente nao encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente nao encontrado."));
         BillEntity entity = new BillEntity();
 
         entity.setDueDate(dto.dueDate());
@@ -135,7 +135,7 @@ public class BillService {
     @Transactional
     public void delete(Long id) {
         BillEntity entity = billRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Fatura com Id: " + id + "não encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException("Fatura com Id: " + id + "não encontrado"));
         billRepository.delete(entity);
         toDto(entity);
     }

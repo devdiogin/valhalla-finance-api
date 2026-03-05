@@ -13,3 +13,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+
+  # evita expor stacktrace nas respostas
+  server:
+    error:
+      include-stacktrace: never

@@ -4,3 +4,8 @@ spring:
 
   profiles:
     active: test
+
+  # evita expor stacktrace nas respostas
+  server:
+    error:
+      include-stacktrace: never

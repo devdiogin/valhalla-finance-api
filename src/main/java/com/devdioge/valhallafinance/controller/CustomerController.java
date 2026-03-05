@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,61 +20,71 @@ public class CustomerController {
 
     // Buscar todos Clientes
     @GetMapping
-    public Page<CustomerDto> findAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
-        return customerService.findAll(pageable);
+    public ResponseEntity<Page<CustomerDto>> findAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+        Page<CustomerDto> customerDto = customerService.findAll(pageable);
+        return ResponseEntity.ok().body(customerDto);
     }
 
     // Buscar Cliente por id
     @GetMapping("/id/{id}")
-    public CustomerDto findById(@PathVariable Long id) {
-        return customerService.findById(id);
+    public ResponseEntity<CustomerDto> findById(@PathVariable Long id) {
+        CustomerDto customerDto = customerService.findById(id);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Buscar Cliente por nome
     @GetMapping("/name/{name}")
-    public CustomerDto findByName(@PathVariable String name) {
-        return customerService.findByName(name);
+    public ResponseEntity<CustomerDto> findByName(@PathVariable String name) {
+        CustomerDto customerDto = customerService.findByName(name);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Buscar Cliente por Responsavel
     @GetMapping("/legal-representative/{legalRepresentative}")
-    public CustomerDto findByLegalRepresentative(@PathVariable String legalRepresentative) {
-        return customerService.findByLegalRepresentative(legalRepresentative);
+    public ResponseEntity<CustomerDto> findByLegalRepresentative(@PathVariable String legalRepresentative) {
+        CustomerDto customerDto = customerService.findByLegalRepresentative(legalRepresentative);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Buscar Cliente por Documento
     @GetMapping("legal-representative-document/{document}")
-    public CustomerDto findByLegalRepresentativeDocument(@PathVariable String document) {
-        return customerService.findByLegalRepresentativeDocument(document);
+    public ResponseEntity<CustomerDto> findByLegalRepresentativeDocument(@PathVariable String document) {
+        CustomerDto customerDto = customerService.findByLegalRepresentativeDocument(document);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Buscar Cliente por telefone
     @GetMapping("/phone/{phone}")
-    public CustomerDto findByPhone(@PathVariable String phone) {
-        return customerService.findByPhone(phone);
+    public ResponseEntity<CustomerDto> findByPhone(@PathVariable String phone) {
+        CustomerDto customerDto = customerService.findByPhone(phone);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Buscar Cliente por email
     @GetMapping("/email/{email}")
-    public CustomerDto findByEmail(@PathVariable String email) {
-        return customerService.findByEmail(email);
+    public ResponseEntity<CustomerDto> findByEmail(@PathVariable String email) {
+        CustomerDto customerDto = customerService.findByEmail(email);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Inserir novo Cliente
     @PostMapping
-    public CustomerDto create(@RequestBody CustomerDto dto) {
-        return customerService.create(dto);
+    public ResponseEntity<CustomerDto> create(@RequestBody CustomerDto dto) {
+        customerService.create(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     // Atualizar Dados do Cliente
     @PutMapping("/{id}")
-    public CustomerDto update(@PathVariable Long id, @RequestBody CustomerDto dto) {
-        return customerService.update(id, dto);
+    public ResponseEntity<CustomerDto> update(@PathVariable Long id, @RequestBody CustomerDto dto) {
+       CustomerDto customerDto =  customerService.update(id, dto);
+        return ResponseEntity.ok(customerDto);
     }
 
     // Deletar Cliente
     @DeleteMapping("/{id}")
-    public CustomerDto delete(@PathVariable Long id) {
-        return  customerService.delete(id);
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        customerService.delete(id);
+        return  ResponseEntity.ok("Cliente deletado com sucesso!");
     }
 }

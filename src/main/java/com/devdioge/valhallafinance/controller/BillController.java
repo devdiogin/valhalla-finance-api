@@ -5,6 +5,8 @@ import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -19,49 +21,57 @@ public class BillController {
 
     // Buscar todos faturamento pelo Id do Cliente
     @GetMapping("/{id}/billings")
-    public List<BillDto> findByCustomerId(@PathVariable Long id) {
-        return billService.findByCustomerId(id);
+    public ResponseEntity<List<BillDto>> findByCustomerId(@PathVariable Long id) {
+        List<BillDto> billDtoList = billService.findByCustomerId(id);
+        return ResponseEntity.ok(billDtoList);
     }
 
     // Buscar faturamento por Metodo de pagamento
     @GetMapping("/payment-method/{paymentMethod}")
-    public List<BillDto> findByPaymentMethod(@PathVariable PaymentMethod paymentMethod) {
-        return billService.findByPaymentMethod(paymentMethod);
+    public ResponseEntity<List<BillDto>> findByPaymentMethod(@PathVariable PaymentMethod paymentMethod) {
+        List<BillDto> billDtoList = billService.findByPaymentMethod(paymentMethod);
+        return ResponseEntity.ok(billDtoList);
     }
 
     // Buscar faturamento por Status
     @GetMapping("/status/{status}")
-    public List<BillDto> findByStatus(@PathVariable BillingStatus status) {
-        return billService.findByStatus(status);
+    public ResponseEntity<List<BillDto>> findByStatus(@PathVariable BillingStatus status) {
+        List<BillDto> billDtoList = billService.findByStatus(status);
+        return ResponseEntity.ok(billDtoList);
     }
 
     // Buscar faturamento por Data de Vencimento
     @GetMapping("/due-date/{dueDate}")
-    public List<BillDto> findByDueDate(@PathVariable LocalDate dueDate) {
-        return billService.findByDueDate(dueDate);
+    public ResponseEntity<List<BillDto>> findByDueDate(@PathVariable LocalDate dueDate) {
+        List<BillDto> billDtoList = billService.findByDueDate(dueDate);
+        return ResponseEntity.ok(billDtoList);
     }
 
     // Criar faturamento pelo id da pessoa
     @PostMapping("/{id}/billings")
-    public BillDto create(@PathVariable Long id, @RequestBody BillDto dto) {
-        return billService.create(id, dto);
+    public ResponseEntity<BillDto> create(@PathVariable Long id, @RequestBody BillDto dto) {
+        billService.create(id, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     // Atualizar Dados do Faturamento
     @PutMapping("/{id}")
-    public BillDto update(@PathVariable Long id, @RequestBody BillDto dto) {
-        return billService.update(id, dto);
+    public ResponseEntity<BillDto> update(@PathVariable Long id, @RequestBody BillDto dto) {
+        BillDto billDto = billService.update(id, dto);
+        return ResponseEntity.ok(billDto);
     }
 
     // Atualizar Dados Parcialmente (Status)
     @PatchMapping("/{id}")
-    public BillDto partialUpdate(@PathVariable Long id, @RequestBody BillDto dto) {
-        return billService.partialUpdate(id, dto);
+    public ResponseEntity<BillDto> partialUpdate(@PathVariable Long id, @RequestBody BillDto dto) {
+        BillDto billDto = billService.partialUpdate(id, dto);
+        return ResponseEntity.ok(billDto);
     }
 
     // Deletar Faturamento
     @DeleteMapping("/{id}")
-    public BillDto delete(@PathVariable Long id) {
-        return billService.delete(id);
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        billService.delete(id);
+        return ResponseEntity.ok("Fatura deletada com sucesso!");
     }
 }

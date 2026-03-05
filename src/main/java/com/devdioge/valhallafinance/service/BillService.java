@@ -5,16 +5,16 @@ import com.devdioge.valhallafinance.entity.BillEntity;
 import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
+import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class BillService {
@@ -38,6 +38,9 @@ public class BillService {
     // Buscar todos faturamento pelo Id do Cliente
     @Transactional(readOnly = true)
     public List<BillDto> findByCustomerId(Long id) {
+        if (!customerRepository.existsById(id)) {
+            throw new ElementNotFoundException("Cliente com ID:" + id + " Não encontrado.");
+        }
         return billRepository.findByCustomerId(id)
                 .stream().map(this::toDto).toList();
     }
@@ -45,6 +48,9 @@ public class BillService {
     // Buscar faturamento por Metodo de pagamento
     @Transactional(readOnly = true)
     public List<BillDto> findByPaymentMethod(PaymentMethod paymentMethod) {
+        if (!billRepository.existsByPaymentMethod(paymentMethod)) {
+            throw  new NoSuchElementException("faturas com Metodo de Pagamento: " + paymentMethod + " Não encontrado.");
+        }
         return billRepository.findByPaymentMethod(paymentMethod)
                 .stream().map(this::toDto).toList();
     }
@@ -52,6 +58,9 @@ public class BillService {
     // Buscar faturamento por Status
     @Transactional(readOnly = true)
     public List<BillDto> findByStatus(BillingStatus status) {
+        if (!billRepository.existsByStatus(status)) {
+            throw  new NoSuchElementException("faturas com Status: " + status + " Não encontrado.");
+        }
         return billRepository.findByStatus(status)
                 .stream().map(this::toDto).toList();
     }
@@ -59,6 +68,9 @@ public class BillService {
     // Buscar faturamento por Data de Vencimento
     @Transactional(readOnly = true)
     public List<BillDto> findByDueDate(LocalDate dueDate) {
+        if (!billRepository.existsByDueDate(dueDate)) {
+            throw  new NoSuchElementException("faturas com Data de Vencimento: " + dueDate + " Não encontrada.");
+        }
         return billRepository.findByDueDate(dueDate)
                 .stream().map(this::toDto).toList();
     }
@@ -67,7 +79,7 @@ public class BillService {
     @Transactional
     public BillDto create(Long id, BillDto dto) {
         CustomerEntity customerEntity = customerRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente nao encontrado."));
         BillEntity entity = new BillEntity();
 
         entity.setDueDate(dto.dueDate());
@@ -121,10 +133,10 @@ public class BillService {
 
     // Deletar faturamento
     @Transactional
-    public BillDto delete(Long id) {
+    public void delete(Long id) {
         BillEntity entity = billRepository.findById(id)
                 .orElseThrow();
         billRepository.delete(entity);
-        return toDto(entity);
+        toDto(entity);
     }
 }

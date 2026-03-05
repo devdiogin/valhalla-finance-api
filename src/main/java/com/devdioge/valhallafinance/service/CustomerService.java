@@ -2,12 +2,16 @@ package com.devdioge.valhallafinance.service;
 
 import com.devdioge.valhallafinance.dto.CustomerDto;
 import com.devdioge.valhallafinance.entity.CustomerEntity;
+import com.devdioge.valhallafinance.exception.DuplicateElementException;
+import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.NoSuchElementException;
 
 @Service
 public class CustomerService {
@@ -40,7 +44,7 @@ public class CustomerService {
     public CustomerDto findById(Long id) {
         return customerRepository.findById(id)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente com ID: " + id + "nao encontrado"));
     }
 
     // Buscar Cliente por nome
@@ -48,7 +52,7 @@ public class CustomerService {
     public CustomerDto findByName(String name) {
         return customerRepository.findByNameContainingIgnoreCase(name)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente com nome: " + name + "nao encontrado."));
     }
 
     // Buscar Cliente por Responsavel
@@ -56,14 +60,14 @@ public class CustomerService {
     public CustomerDto findByLegalRepresentative(String legalRepresentative) {
         return customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Responsavel: " + legalRepresentative + "nao encontrado."));
     }
 
     // Buscar cliente por documento
     public CustomerDto findByLegalRepresentativeDocument(String document) {
-        return customerRepository.findByLegalRepresentativeDocumentIgnoreCase(document)
+        return customerRepository.findByLegalRepresentativeDocumentContainingIgnoreCase(document)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente com documento: " + document + "nao encontrado."));
     }
 
     // Buscar Cliente por telefone
@@ -71,19 +75,26 @@ public class CustomerService {
     public CustomerDto findByPhone(String phone) {
         return customerRepository.findByPhone(phone)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente com phone: " + phone + "encontrado."));
     }
 
     // Buscar cliente por email
     public CustomerDto findByEmail(String email) {
         return customerRepository.findByEmailContainingIgnoreCase(email)
                 .map(this::toDto)
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchElementException("Cliente com email: " + email + "nao encontrado."));
     }
 
     // Inserir novo Cliente
     @Transactional
     public CustomerDto create(CustomerDto dto) {
+        if (customerRepository.existsByName(dto.name())) {
+            throw new DuplicateElementException("cliente com Nome: " + dto.name() + "ja existe");
+        }
+        else if (customerRepository.existsByLegalRepresentativeDocument(dto.legalRepresentativeDocument())) {
+            throw new DuplicateElementException("Cliente com documento: " + dto.legalRepresentativeDocument() + "ja existe");
+        }
+
         CustomerEntity entity = new CustomerEntity();
         entity.setName(dto.name());
         entity.setLegalRepresentative(dto.legalRepresentative());
@@ -111,11 +122,10 @@ public class CustomerService {
 
     // Deletar cliente
     @Transactional
-    public CustomerDto delete(Long id) {
+    public void delete(Long id) {
         CustomerEntity entity = customerRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow( () -> new ElementNotFoundException("Cliente com ID: " + id + "não com encontrado"));
         customerRepository.delete(entity);
-
-        return toDto(entity);
+        toDto(entity);
     }
 }

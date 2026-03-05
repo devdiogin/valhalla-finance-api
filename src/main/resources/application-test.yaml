@@ -11,3 +11,8 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+
+  # evita expor stacktrace nas respostas
+  server:
+    error:
+      include-stacktrace: never

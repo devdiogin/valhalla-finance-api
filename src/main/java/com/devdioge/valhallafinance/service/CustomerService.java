@@ -40,7 +40,7 @@ public class CustomerService {
     public CustomerDto findById(Long id) {
         return customerRepository.findById(id)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com ID: " + id));
+                .orElseThrow();
     }
 
     // Buscar Cliente por nome
@@ -48,7 +48,7 @@ public class CustomerService {
     public CustomerDto findByName(String name) {
         return customerRepository.findByNameContainingIgnoreCase(name)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com nome: " + name));
+                .orElseThrow();
     }
 
     // Buscar Cliente por Responsavel
@@ -56,14 +56,14 @@ public class CustomerService {
     public CustomerDto findByLegalRepresentative(String legalRepresentative) {
         return customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com responsável: " + legalRepresentative));
+                .orElseThrow();
     }
 
     // Buscar cliente por documento
     public CustomerDto findByLegalRepresentativeDocument(String document) {
         return customerRepository.findByLegalRepresentativeDocumentIgnoreCase(document)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com documento:" + document));
+                .orElseThrow();
     }
 
     // Buscar Cliente por telefone
@@ -71,20 +71,20 @@ public class CustomerService {
     public CustomerDto findByPhone(String phone) {
         return customerRepository.findByPhone(phone)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com telefone: " + phone));
+                .orElseThrow();
     }
 
     // Buscar cliente por email
     public CustomerDto findByEmail(String email) {
         return customerRepository.findByEmailContainingIgnoreCase(email)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("CLiente não encontrado com email" + email));
+                .orElseThrow();
     }
 
     // Inserir novo Cliente
     @Transactional
     public CustomerDto create(CustomerDto dto) {
-        CustomerEntity entity = new CustomerEntity ();
+        CustomerEntity entity = new CustomerEntity();
         entity.setName(dto.name());
         entity.setLegalRepresentative(dto.legalRepresentative());
         entity.setLegalRepresentativeDocument(dto.legalRepresentativeDocument());
@@ -113,7 +113,7 @@ public class CustomerService {
     @Transactional
     public CustomerDto delete(Long id) {
         CustomerEntity entity = customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado: " + id));
+                .orElseThrow();
         customerRepository.delete(entity);
 
         return toDto(entity);

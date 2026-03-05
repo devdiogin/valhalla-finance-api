@@ -1,6 +1,7 @@
 package com.devdioge.valhallafinance.controller;
 
 import com.devdioge.valhallafinance.dto.BillDto;
+import com.devdioge.valhallafinance.entity.BillEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
@@ -51,6 +52,12 @@ public class BillController {
     @PutMapping("/{id}")
     public BillDto update(@PathVariable Long id, @RequestBody BillDto dto) {
         return billService.update(id, dto);
+    }
+
+    // Atualizar Dados Parcialmente (Status)
+    @PatchMapping("/{id}")
+    public BillDto partialUpdate(@PathVariable Long id, @RequestBody BillDto dto) {
+        return billService.partialUpdate(id, dto);
     }
 
     // Deletar Faturamento

@@ -9,6 +9,7 @@ import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,14 +67,13 @@ public class BillService {
     @Transactional
     public BillDto create(Long id, BillDto dto) {
         CustomerEntity customerEntity = customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+                .orElseThrow();
         BillEntity entity = new BillEntity();
 
         entity.setDueDate(dto.dueDate());
         entity.setAmount(dto.amount());
         entity.setPaymentDate(dto.paymentDate());
-        entity.setStatus(dto.status());
-        entity.setPaymentMethod(dto.paymentMethod());
+        entity.setStatus(BillingStatus.PENDING);
         entity.setCustomer(customerEntity);
 
         BillEntity saved = billRepository.save(entity);
@@ -94,29 +94,37 @@ public class BillService {
         return toDto(saved);
     }
 
+    // Atualizar Dados Parcialmente (Status)
+    @Transactional
+    public BillDto partialUpdate(Long id, BillDto dto) {
+        BillEntity entity = billRepository.getReferenceById(id);
+        entity.setStatus(dto.status());
+        // Se a fatura for paga, gerar nova fatura
+        if (entity.getStatus() == BillingStatus.PAID) {
+            entity.setPaymentDate(LocalDate.now());
+            entity.setPaymentMethod(dto.paymentMethod());
+            generationNextBills(entity);
+        }
+        return toDto(entity);
+    }
+
+    // Função para criar a próxima fatura
+    private void generationNextBills(BillEntity bill) {
+        BillEntity newBill = new BillEntity();
+        newBill.setDueDate(bill.getDueDate().plusMonths(1));
+        newBill.setAmount(bill.getAmount());
+        newBill.setStatus(BillingStatus.PENDING);
+        newBill.setCustomer(bill.getCustomer());
+
+        billRepository.save(newBill);
+    }
+
     // Deletar faturamento
     @Transactional
     public BillDto delete(Long id) {
         BillEntity entity = billRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+                .orElseThrow();
         billRepository.delete(entity);
         return toDto(entity);
-    }
-
-    // Função para geração automaticamente das faturas
-    @Scheduled(cron = "0 0 2 * * ?") // todo dia ás 2h
-    @Transactional
-    public void generationNextBills() {
-        List<BillEntity> billList = billRepository.findByDueDate(LocalDate.now());
-        for (var bill : billList) {
-            BillEntity newBill = new BillEntity();
-            bill.setDueDate(newBill.getDueDate().plusMonths(1));
-            bill.setAmount(newBill.getAmount());
-            bill.setPaymentDate(newBill.getPaymentDate());
-            bill.setStatus(BillingStatus.PENDING);
-            bill.setPaymentMethod(newBill.getPaymentMethod());
-
-            billRepository.save(newBill);
-        }
     }
 }

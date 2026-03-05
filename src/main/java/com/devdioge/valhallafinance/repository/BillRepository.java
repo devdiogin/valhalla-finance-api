@@ -15,7 +15,4 @@ public interface BillRepository extends JpaRepository<BillEntity, Long> {
     List<BillEntity> findByPaymentMethod(PaymentMethod paymentMethod);
     List<BillEntity> findByStatus(BillingStatus status);
     List<BillEntity> findByDueDate(LocalDate dueDate);
-
-    @Override
-    Optional<BillEntity> findById(Long id);
 }

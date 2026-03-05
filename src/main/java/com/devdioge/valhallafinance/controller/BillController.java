@@ -1,7 +1,6 @@
 package com.devdioge.valhallafinance.controller;
 
 import com.devdioge.valhallafinance.dto.BillDto;
-import com.devdioge.valhallafinance.entity.BillEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;

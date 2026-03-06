@@ -75,6 +75,16 @@ public class BillService {
                 .stream().map(this::toDto).toList();
     }
 
+    // Buscar faturamento em interalos de data
+    @Transactional(readOnly = true)
+    public List<BillDto> findByDueDateBetween(LocalDate dateStart, LocalDate dateEnd) {
+        var bills = billRepository.findByDueDateBetween(dateStart, dateEnd);
+        if (bills.isEmpty()) {
+            throw new ElementNotFoundException("Nenhuma fatura encontrada entre: " + dateStart + " e " + dateEnd + ".");
+        }
+        return bills.stream().map(this::toDto).toList();
+    }
+
     // Criar faturamento pelo id da pessoa
     @Transactional
     public BillDto create(Long id, BillDto dto) {

@@ -81,6 +81,13 @@ public class CustomerController {
         return ResponseEntity.ok(customerDto);
     }
 
+    // Atualizar dados do Cliente Parcialmente
+    @PatchMapping("/{id}")
+    public ResponseEntity<CustomerDto> partialUpdate(@PathVariable Long id, @RequestBody CustomerDto dto) {
+        CustomerDto customerDto = customerService.partialUpdate(id, dto);
+        return ResponseEntity.ok(customerDto);
+    }
+
     // Deletar Cliente
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {

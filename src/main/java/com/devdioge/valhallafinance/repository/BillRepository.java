@@ -15,6 +15,8 @@ public interface BillRepository extends JpaRepository<BillEntity, Long> {
     List<BillEntity> findByStatus(BillingStatus status);
     List<BillEntity> findByDueDate(LocalDate dueDate);
 
+    List<BillEntity> findByDueDateBetween(LocalDate start, LocalDate end);
+
     boolean existsByPaymentMethod(PaymentMethod method);
     boolean existsByStatus(BillingStatus status);
     boolean existsByDueDate(LocalDate dueDate);

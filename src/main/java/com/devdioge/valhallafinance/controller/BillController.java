@@ -5,6 +5,7 @@ import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -44,6 +45,15 @@ public class BillController {
     @GetMapping("/due-date/{dueDate}")
     public ResponseEntity<List<BillDto>> findByDueDate(@PathVariable LocalDate dueDate) {
         List<BillDto> billDtoList = billService.findByDueDate(dueDate);
+        return ResponseEntity.ok(billDtoList);
+    }
+
+    // Buscar faturamento em interalos de data
+    @GetMapping("/due-date/{dateStart}/{dateEnd}")
+    public ResponseEntity<List<BillDto>> findByDueDateBetween(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateStart,
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateEnd) {
+        List<BillDto> billDtoList = billService.findByDueDateBetween(dateStart, dateEnd);
         return ResponseEntity.ok(billDtoList);
     }
 

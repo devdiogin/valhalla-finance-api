@@ -11,7 +11,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.NoSuchElementException;
 
 @Service
 public class CustomerService {
@@ -64,6 +63,7 @@ public class CustomerService {
     }
 
     // Buscar cliente por documento
+    @Transactional(readOnly = true)
     public CustomerDto findByLegalRepresentativeDocument(String document) {
         return customerRepository.findByLegalRepresentativeDocumentContainingIgnoreCase(document)
                 .map(this::toDto)
@@ -79,6 +79,7 @@ public class CustomerService {
     }
 
     // Buscar cliente por email
+    @Transactional(readOnly = true)
     public CustomerDto findByEmail(String email) {
         return customerRepository.findByEmailContainingIgnoreCase(email)
                 .map(this::toDto)
@@ -113,6 +114,17 @@ public class CustomerService {
         entity.setName(dto.name());
         entity.setLegalRepresentative(dto.legalRepresentative());
         entity.setLegalRepresentativeDocument(dto.legalRepresentativeDocument());
+        entity.setPhone(dto.phone());
+        entity.setEmail(dto.email());
+
+        CustomerEntity saved = customerRepository.save(entity);
+        return toDto(saved);
+    }
+
+    // Atualizar dados do Cliente Parcialmente
+    @Transactional
+    public CustomerDto partialUpdate(Long id, CustomerDto dto) {
+        CustomerEntity entity = customerRepository.getReferenceById(id);
         entity.setPhone(dto.phone());
         entity.setEmail(dto.email());
 

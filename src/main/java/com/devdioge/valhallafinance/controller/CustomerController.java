@@ -2,6 +2,7 @@ package com.devdioge.valhallafinance.controller;
 
 import com.devdioge.valhallafinance.dto.CustomerDto;
 import com.devdioge.valhallafinance.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -69,14 +70,14 @@ public class CustomerController {
 
     // Inserir novo Cliente
     @PostMapping
-    public ResponseEntity<CustomerDto> create(@RequestBody CustomerDto dto) {
+    public ResponseEntity<CustomerDto> create(@RequestBody @Valid CustomerDto dto) {
         customerService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     // Atualizar Dados do Cliente
     @PutMapping("/{id}")
-    public ResponseEntity<CustomerDto> update(@PathVariable Long id, @RequestBody CustomerDto dto) {
+    public ResponseEntity<CustomerDto> update(@PathVariable Long id, @RequestBody @Valid CustomerDto dto) {
        CustomerDto customerDto =  customerService.update(id, dto);
         return ResponseEntity.ok(customerDto);
     }

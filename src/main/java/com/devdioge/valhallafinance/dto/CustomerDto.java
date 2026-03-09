@@ -16,5 +16,5 @@ public record CustomerDto(Long id,
                           @NotBlank(message = "Telefone é obrigatório")
                           String phone,
                           @Email(message = "E-mail inválido")
-                          String email, List<BillDto> billings) {
+                          String email, List<BillEntity> billings) {
 }

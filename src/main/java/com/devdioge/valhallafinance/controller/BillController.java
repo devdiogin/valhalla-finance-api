@@ -4,6 +4,7 @@ import com.devdioge.valhallafinance.dto.BillDto;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -59,14 +60,14 @@ public class BillController {
 
     // Criar faturamento pelo id da pessoa
     @PostMapping("/{id}/billings")
-    public ResponseEntity<BillDto> create(@PathVariable Long id, @RequestBody BillDto dto) {
+    public ResponseEntity<BillDto> create(@PathVariable Long id, @RequestBody @Valid BillDto dto) {
         billService.create(id, dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     // Atualizar Dados do Faturamento
     @PutMapping("/{id}")
-    public ResponseEntity<BillDto> update(@PathVariable Long id, @RequestBody BillDto dto) {
+    public ResponseEntity<BillDto> update(@PathVariable Long id, @RequestBody @Valid BillDto dto) {
         BillDto billDto = billService.update(id, dto);
         return ResponseEntity.ok(billDto);
     }

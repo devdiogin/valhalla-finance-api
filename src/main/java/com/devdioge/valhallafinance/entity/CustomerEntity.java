@@ -24,6 +24,8 @@ public class CustomerEntity {
 
     @Column(unique = true, nullable = false)
     private String name;
+
+    @Column(nullable = false)
     private String legalRepresentative;
 
     @Column(unique = true, nullable = false)
@@ -31,6 +33,8 @@ public class CustomerEntity {
 
     @Column(nullable = false)
     private String phone;
+
+    @Column(nullable = false)
     private String email;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)

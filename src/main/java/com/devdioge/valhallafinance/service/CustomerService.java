@@ -43,7 +43,7 @@ public class CustomerService {
     public CustomerDto findById(Long id) {
         return customerRepository.findById(id)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: " + id + "nao encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' nao encontrado"));
     }
 
     // Buscar Cliente por nome
@@ -51,7 +51,7 @@ public class CustomerService {
     public CustomerDto findByName(String name) {
         return customerRepository.findByNameContainingIgnoreCase(name)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com nome: " + name + "nao encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com nome: '" + name + "' nao encontrado."));
     }
 
     // Buscar Cliente por Responsavel
@@ -59,7 +59,7 @@ public class CustomerService {
     public CustomerDto findByLegalRepresentative(String legalRepresentative) {
         return customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Responsavel: " + legalRepresentative + "nao encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Responsavel: '" + legalRepresentative + "' nao encontrado."));
     }
 
     // Buscar cliente por documento
@@ -67,7 +67,7 @@ public class CustomerService {
     public CustomerDto findByLegalRepresentativeDocument(String document) {
         return customerRepository.findByLegalRepresentativeDocumentContainingIgnoreCase(document)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com documento: " + document + "nao encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com documento: '" + document + "' nao encontrado."));
     }
 
     // Buscar Cliente por telefone
@@ -75,7 +75,7 @@ public class CustomerService {
     public CustomerDto findByPhone(String phone) {
         return customerRepository.findByPhone(phone)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com phone: " + phone + "encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com phone: '" + phone + "' encontrado."));
     }
 
     // Buscar cliente por email
@@ -83,17 +83,17 @@ public class CustomerService {
     public CustomerDto findByEmail(String email) {
         return customerRepository.findByEmailContainingIgnoreCase(email)
                 .map(this::toDto)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com email: " + email + "nao encontrado."));
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com email: '" + email + "' nao encontrado."));
     }
 
     // Inserir novo Cliente
     @Transactional
     public CustomerDto create(CustomerDto dto) {
         if (customerRepository.existsByName(dto.name())) {
-            throw new DuplicateElementException("cliente com Nome: " + dto.name() + "ja existe");
+            throw new DuplicateElementException("Cliente com nome '" + dto.name() + "' já existe");
         }
-        else if (customerRepository.existsByLegalRepresentativeDocument(dto.legalRepresentativeDocument())) {
-            throw new DuplicateElementException("Cliente com documento: " + dto.legalRepresentativeDocument() + "ja existe");
+        if (customerRepository.existsByLegalRepresentativeDocument(dto.legalRepresentativeDocument())) {
+            throw new DuplicateElementException("Cliente com documento: '" + dto.legalRepresentativeDocument() + "' ja existe");
         }
 
         CustomerEntity entity = new CustomerEntity();

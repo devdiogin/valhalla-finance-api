@@ -4,6 +4,8 @@ import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,14 +22,19 @@ public class BillEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(nullable = false)
     private LocalDate dueDate;
+
     @Column(nullable = false)
     private BigDecimal amount;
+
     private LocalDate paymentDate;
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private BillingStatus status;
+
     @Enumerated(EnumType.STRING)
     private PaymentMethod paymentMethod;
 

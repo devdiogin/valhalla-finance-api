@@ -1,12 +1,10 @@
 package com.devdioge.valhallafinance.mapper;
 
-import com.devdioge.valhallafinance.dto.BillDto;
 import com.devdioge.valhallafinance.dto.CustomerDto;
 import com.devdioge.valhallafinance.entity.CustomerEntity;
 
 public class CustomerMapper {
 
-    // Conversor Entity -> DTO
     public static CustomerDto toDto(CustomerEntity entity) {
         return new CustomerDto(
                 entity.getId(),
@@ -15,7 +13,8 @@ public class CustomerMapper {
                 entity.getLegalRepresentativeDocument(),
                 entity.getPhone(),
                 entity.getEmail(),
-                entity.getBillings().stream()
+                entity.getBillings()
+                        .stream()
                         .map(BillMapper::toDto).toList()
         );
     }

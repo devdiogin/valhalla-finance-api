@@ -5,7 +5,6 @@ import com.devdioge.valhallafinance.entity.BillEntity;
 
 public class BillMapper {
 
-    // Conversor Entity -> DTO
     public static BillDto toDto(BillEntity entity) {
         return new BillDto(entity.getId(),
                 entity.getDueDate(),

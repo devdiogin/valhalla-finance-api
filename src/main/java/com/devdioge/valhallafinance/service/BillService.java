@@ -6,6 +6,7 @@ import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
+import com.devdioge.valhallafinance.mapper.BillMapper;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @Service
 public class BillService {
@@ -25,16 +25,6 @@ public class BillService {
     @Autowired
     private CustomerRepository customerRepository;
 
-    // Conversor Entity -> DTO
-    private BillDto toDto(BillEntity entity) {
-        return new BillDto(entity.getId(),
-                entity.getDueDate(),
-                entity.getAmount(),
-                entity.getPaymentDate(),
-                entity.getStatus(),
-                entity.getPaymentMethod());
-    }
-
     // Buscar todos faturamento pelo Id do Cliente
     @Transactional(readOnly = true)
     public List<BillDto> findByCustomerId(Long id) {
@@ -42,7 +32,7 @@ public class BillService {
             throw new ElementNotFoundException("Cliente com ID:' " + id + "' Não encontrado.");
         }
         return billRepository.findByCustomerId(id)
-                .stream().map(this::toDto).toList();
+                .stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento por Metodo de pagamento
@@ -52,7 +42,7 @@ public class BillService {
             throw new ElementNotFoundException("faturas com Metodo de Pagamento: '" + paymentMethod + "' Não encontrado.");
         }
         return billRepository.findByPaymentMethod(paymentMethod)
-                .stream().map(this::toDto).toList();
+                .stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento por Status
@@ -62,7 +52,7 @@ public class BillService {
             throw new ElementNotFoundException("faturas com Status: '" + status + "' Não encontrado.");
         }
         return billRepository.findByStatus(status)
-                .stream().map(this::toDto).toList();
+                .stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento por Data de Vencimento
@@ -72,7 +62,7 @@ public class BillService {
             throw new ElementNotFoundException("faturas com Data de Vencimento: '" + dueDate + "' Não encontrada.");
         }
         return billRepository.findByDueDate(dueDate)
-                .stream().map(this::toDto).toList();
+                .stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento em interalos de data
@@ -82,7 +72,7 @@ public class BillService {
         if (bills.isEmpty()) {
             throw new ElementNotFoundException("Nenhuma fatura encontrada entre: '" + dateStart + " e " + dateEnd + "' .");
         }
-        return bills.stream().map(this::toDto).toList();
+        return bills.stream().map(BillMapper::toDto).toList();
     }
 
     // Criar faturamento pelo id da pessoa
@@ -99,7 +89,7 @@ public class BillService {
         entity.setCustomer(customerEntity);
 
         BillEntity saved = billRepository.save(entity);
-        return toDto(saved);
+        return BillMapper.toDto(saved);
     }
 
     // Atualiza Dados do faturamento
@@ -113,7 +103,7 @@ public class BillService {
         entity.setStatus(dto.status());
 
         BillEntity saved = billRepository.save(entity);
-        return toDto(saved);
+        return BillMapper.toDto(saved);
     }
 
     // Atualizar Dados Parcialmente (Status)
@@ -127,7 +117,7 @@ public class BillService {
             entity.setPaymentMethod(dto.paymentMethod());
             generationNextBills(entity);
         }
-        return toDto(entity);
+        return BillMapper.toDto(entity);
     }
 
     // Função para criar a próxima fatura
@@ -147,6 +137,6 @@ public class BillService {
         BillEntity entity = billRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Fatura com Id: '" + id + "' não encontrado"));
         billRepository.delete(entity);
-        toDto(entity);
+        BillMapper.toDto(entity);
     }
 }

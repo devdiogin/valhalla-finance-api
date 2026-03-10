@@ -18,19 +18,6 @@ public class CustomerService {
     @Autowired
     private CustomerRepository customerRepository;
 
-    // Conversor Entity -> DTO
-    private CustomerDto toDto(CustomerEntity entity) {
-        return new CustomerDto(
-                entity.getId(),
-                entity.getName(),
-                entity.getLegalRepresentative(),
-                entity.getLegalRepresentativeDocument(),
-                entity.getPhone(),
-                entity.getEmail(),
-                entity.getBillings()
-        );
-    }
-
     // Buscar todos Clientes
     @Transactional(readOnly = true)
     public Page<CustomerDto> findAll(Pageable pageable) {

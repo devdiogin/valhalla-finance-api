@@ -4,6 +4,7 @@ import com.devdioge.valhallafinance.dto.CustomerDto;
 import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
+import com.devdioge.valhallafinance.mapper.CustomerMapper;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -22,14 +23,14 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public Page<CustomerDto> findAll(Pageable pageable) {
        return customerRepository.findAll(pageable)
-                .map(this::toDto);
+                .map(CustomerMapper::toDto);
     }
 
     // Buscar Cliente por id
     @Transactional(readOnly = true)
     public CustomerDto findById(Long id) {
         return customerRepository.findById(id)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' nao encontrado"));
     }
 
@@ -37,7 +38,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerDto findByName(String name) {
         return customerRepository.findByNameContainingIgnoreCase(name)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com nome: '" + name + "' nao encontrado."));
     }
 
@@ -45,7 +46,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerDto findByLegalRepresentative(String legalRepresentative) {
         return customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Responsavel: '" + legalRepresentative + "' nao encontrado."));
     }
 
@@ -53,7 +54,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerDto findByLegalRepresentativeDocument(String document) {
         return customerRepository.findByLegalRepresentativeDocumentContainingIgnoreCase(document)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com documento: '" + document + "' nao encontrado."));
     }
 
@@ -61,7 +62,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerDto findByPhone(String phone) {
         return customerRepository.findByPhone(phone)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com phone: '" + phone + "' encontrado."));
     }
 
@@ -69,7 +70,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerDto findByEmail(String email) {
         return customerRepository.findByEmailContainingIgnoreCase(email)
-                .map(this::toDto)
+                .map(CustomerMapper::toDto)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com email: '" + email + "' nao encontrado."));
     }
 
@@ -91,7 +92,7 @@ public class CustomerService {
         entity.setEmail(dto.email());
 
         CustomerEntity saved = customerRepository.save(entity);
-        return toDto(saved);
+        return CustomerMapper.toDto(saved);
     }
 
     // Atualizar dados do Cliente
@@ -105,7 +106,7 @@ public class CustomerService {
         entity.setEmail(dto.email());
 
         CustomerEntity saved = customerRepository.save(entity);
-        return toDto(saved);
+        return CustomerMapper.toDto(saved);
     }
 
     // Atualizar dados do Cliente Parcialmente
@@ -116,7 +117,7 @@ public class CustomerService {
         entity.setEmail(dto.email());
 
         CustomerEntity saved = customerRepository.save(entity);
-        return toDto(saved);
+        return CustomerMapper.toDto(saved);
     }
 
     // Deletar cliente
@@ -125,6 +126,6 @@ public class CustomerService {
         CustomerEntity entity = customerRepository.findById(id)
                 .orElseThrow( () -> new ElementNotFoundException("Cliente com ID: " + id + "não com encontrado"));
         customerRepository.delete(entity);
-        toDto(entity);
+        CustomerMapper.toDto(entity);
     }
 }

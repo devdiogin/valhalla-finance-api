@@ -24,6 +24,18 @@ public class BillService {
     @Autowired
     private CustomerRepository customerRepository;
 
+    // Buscar todos faturamentos
+    @Transactional(readOnly = true)
+    public List<BillDto> findAll() {
+        var bill = billRepository.findAll();
+        if (bill.isEmpty()) {
+            throw new ElementNotFoundException("Nenhuma fatura encontrada");
+        }
+
+        return bill.stream().map(BillMapper::toDto)
+                .toList();
+    }
+
     // Buscar todos faturamento pelo Id do Cliente
     @Transactional(readOnly = true)
     public List<BillDto> findByCustomerId(Long id) {

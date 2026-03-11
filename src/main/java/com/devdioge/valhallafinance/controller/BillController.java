@@ -3,10 +3,10 @@ package com.devdioge.valhallafinance.controller;
 import com.devdioge.valhallafinance.dto.BillDto;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
+import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.service.BillService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +20,12 @@ public class BillController {
 
     @Autowired
     private BillService billService;
+
+    @GetMapping
+    public ResponseEntity<List<BillDto>> findAll() {
+        List<BillDto> billDtoList = billService.findAll();
+        return ResponseEntity.ok(billDtoList);
+    }
 
     // Buscar todos faturamento pelo Id do Cliente
     @GetMapping("/{id}/billings")

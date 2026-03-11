@@ -2,7 +2,6 @@ package com.devdioge.valhallafinance.service;
 
 import com.devdioge.valhallafinance.dto.BillDto;
 import com.devdioge.valhallafinance.entity.BillEntity;
-import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.enums.BillingStatus;
 import com.devdioge.valhallafinance.enums.PaymentMethod;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
@@ -28,9 +27,8 @@ public class BillService {
     // Buscar todos faturamento pelo Id do Cliente
     @Transactional(readOnly = true)
     public List<BillDto> findByCustomerId(Long id) {
-        if (!customerRepository.existsById(id)) {
-            throw new ElementNotFoundException("Cliente com ID:' " + id + "' Não encontrado.");
-        }
+        customerRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado."));
         return billRepository.findByCustomerId(id)
                 .stream().map(BillMapper::toDto).toList();
     }
@@ -38,39 +36,39 @@ public class BillService {
     // Buscar faturamento por Metodo de pagamento
     @Transactional(readOnly = true)
     public List<BillDto> findByPaymentMethod(PaymentMethod paymentMethod) {
-        if (!billRepository.existsByPaymentMethod(paymentMethod)) {
+        var bill = billRepository.findByPaymentMethod(paymentMethod);
+        if (bill.isEmpty()) {
             throw new ElementNotFoundException("faturas com Metodo de Pagamento: '" + paymentMethod + "' Não encontrado.");
         }
-        return billRepository.findByPaymentMethod(paymentMethod)
-                .stream().map(BillMapper::toDto).toList();
+        return bill.stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento por Status
     @Transactional(readOnly = true)
     public List<BillDto> findByStatus(BillingStatus status) {
-        if (!billRepository.existsByStatus(status)) {
-            throw new ElementNotFoundException("faturas com Status: '" + status + "' Não encontrado.");
+        var bill = billRepository.findByStatus(status);
+        if (bill.isEmpty()) {
+            throw new ElementNotFoundException("faturas com Status: '" + status + "' Não encontrada.");
         }
-        return billRepository.findByStatus(status)
-                .stream().map(BillMapper::toDto).toList();
+        return bill.stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento por Data de Vencimento
     @Transactional(readOnly = true)
     public List<BillDto> findByDueDate(LocalDate dueDate) {
-        if (!billRepository.existsByDueDate(dueDate)) {
+        var bill = billRepository.findByDueDate(dueDate);
+        if (bill.isEmpty()) {
             throw new ElementNotFoundException("faturas com Data de Vencimento: '" + dueDate + "' Não encontrada.");
         }
-        return billRepository.findByDueDate(dueDate)
-                .stream().map(BillMapper::toDto).toList();
+        return bill.stream().map(BillMapper::toDto).toList();
     }
 
     // Buscar faturamento em interalos de data
     @Transactional(readOnly = true)
-    public List<BillDto> findByDueDateBetween(LocalDate dateStart, LocalDate dateEnd) {
-        var bills = billRepository.findByDueDateBetween(dateStart, dateEnd);
+    public List<BillDto> findByMonthAndYear(Long month, Long year) {
+        var bills = billRepository.findByMonthAndYear(month, year);
         if (bills.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura encontrada entre: '" + dateStart + " e " + dateEnd + "' .");
+            throw new ElementNotFoundException("Nenhuma fatura do mês: '" + month + " de" + year + "' .");
         }
         return bills.stream().map(BillMapper::toDto).toList();
     }
@@ -78,14 +76,10 @@ public class BillService {
     // Criar faturamento pelo id da pessoa
     @Transactional
     public BillDto create(Long id, BillDto dto) {
-        CustomerEntity customerEntity = customerRepository.findById(id)
+        var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente nao encontrado."));
-        BillEntity entity = new BillEntity();
 
-        entity.setDueDate(dto.dueDate());
-        entity.setAmount(dto.amount());
-        entity.setPaymentDate(dto.paymentDate());
-        entity.setStatus(BillingStatus.PENDING);
+        var entity = BillMapper.toEntity(dto);
         entity.setCustomer(customerEntity);
 
         BillEntity saved = billRepository.save(entity);

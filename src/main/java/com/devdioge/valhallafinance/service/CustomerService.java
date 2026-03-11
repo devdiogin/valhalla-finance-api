@@ -84,12 +84,7 @@ public class CustomerService {
             throw new DuplicateElementException("Cliente com documento: '" + dto.legalRepresentativeDocument() + "' ja existe");
         }
 
-        CustomerEntity entity = new CustomerEntity();
-        entity.setName(dto.name());
-        entity.setLegalRepresentative(dto.legalRepresentative());
-        entity.setLegalRepresentativeDocument(dto.legalRepresentativeDocument());
-        entity.setPhone(dto.phone());
-        entity.setEmail(dto.email());
+        var entity = CustomerMapper.toEntity(dto);
 
         CustomerEntity saved = customerRepository.save(entity);
         return CustomerMapper.toDto(saved);

@@ -38,6 +38,5 @@ public class CustomerEntity {
     private String email;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
-    @JsonManagedReference
     private List<BillEntity> billings = new ArrayList<>();
 }

@@ -50,11 +50,9 @@ public class BillController {
     }
 
     // Buscar faturamento em interalos de data
-    @GetMapping("/due-date/{dateStart}/{dateEnd}")
-    public ResponseEntity<List<BillDto>> findByDueDateBetween(
-            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateStart,
-            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateEnd) {
-        List<BillDto> billDtoList = billService.findByDueDateBetween(dateStart, dateEnd);
+    @GetMapping("/due-date/{month}/{year}")
+    public ResponseEntity<List<BillDto>> findByMonthAndYear(@PathVariable Long month, @PathVariable Long year) {
+        List<BillDto> billDtoList = billService.findByMonthAndYear(month, year);
         return ResponseEntity.ok(billDtoList);
     }
 

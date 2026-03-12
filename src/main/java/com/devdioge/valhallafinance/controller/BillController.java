@@ -48,13 +48,6 @@ public class BillController {
         return ResponseEntity.ok(billDtoList);
     }
 
-    // Buscar faturamento por Data de Vencimento
-    @GetMapping("/due-date/{dueDate}")
-    public ResponseEntity<List<BillDto>> findByDueDate(@PathVariable LocalDate dueDate) {
-        List<BillDto> billDtoList = billService.findByDueDate(dueDate);
-        return ResponseEntity.ok(billDtoList);
-    }
-
     // Buscar faturamento em interalos de data
     @GetMapping("/due-date/{month}/{year}")
     public ResponseEntity<List<BillDto>> findByMonthAndYear(@PathVariable Long month, @PathVariable Long year) {
@@ -65,8 +58,8 @@ public class BillController {
     // Criar faturamento pelo id da pessoa
     @PostMapping("/{id}/billings")
     public ResponseEntity<BillDto> create(@PathVariable Long id, @RequestBody @Valid BillDto dto) {
-        billService.create(id, dto);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        var billDto = billService.create(id, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(billDto);
     }
 
     // Atualizar Dados do Faturamento

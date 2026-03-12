@@ -32,7 +32,6 @@ public class BillEntity {
 
     private LocalDate paymentDate;
 
-    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private BillingStatus status;
 

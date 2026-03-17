@@ -65,7 +65,7 @@ public class CustomerService {
     // Buscar cliente por documento
     @Transactional(readOnly = true)
     public CustomerDto findByLegalRepresentativeDocument(String document) {
-        var customerEntity = customerRepository.findByLegalRepresentativeDocumentIgnoreCase(document)
+        var customerEntity = customerRepository.findByLegalRepresentativeDocument(document)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com documento: '" + document + "' nao encontrado."));
         return modelMapper.map(customerEntity, CustomerDto.class);
 

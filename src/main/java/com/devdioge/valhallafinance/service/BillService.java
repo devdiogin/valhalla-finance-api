@@ -27,6 +27,9 @@ public class BillService {
     @Autowired
     private ModelMapper modelMapper;
 
+    @Autowired
+    private NextBillsService nextBillsService;
+
     // Buscar todos faturamentos
     @Transactional(readOnly = true)
     public List<BillDto> findAll() {
@@ -79,7 +82,7 @@ public class BillService {
     public List<BillDto> findByMonthAndYear(Long month, Long year) {
         var bill = billRepository.findByMonthAndYear(month, year);
         if (bill.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura do mês: '" + month + " de" + year + "' .");
+            throw new ElementNotFoundException("Nenhuma fatura do mês: '" + month + " de " + year + "' .");
         }
         return bill.stream()
                 .map(billEntity -> modelMapper.map(billEntity, BillDto.class))
@@ -91,8 +94,19 @@ public class BillService {
     public BillDto create(Long id, BillDto dto) {
         var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente nao encontrado."));
+        var bill = new BillEntity();
 
-        var bill = modelMapper.map(dto, BillEntity.class);
+        // vencimento 30 dias depois, após a criação
+        LocalDate today = LocalDate.now();
+        LocalDate dueDate = today.plusMonths(1);
+
+        bill.setDueDate(dueDate);
+        bill.setAmount(dto.getAmount());
+        bill.setPaymentDate(null);
+        bill.setStatus(BillingStatus.PENDING);
+        bill.setPaymentMethod(null);
+        bill.setCustomer(customerEntity);
+
         bill.setCustomer(customerEntity);
         billRepository.save(bill);
         return modelMapper.map(bill, BillDto.class);
@@ -119,22 +133,9 @@ public class BillService {
         entity.setStatus(dto.getStatus());
         // Se a fatura for paga, gerar nova fatura
         if (entity.getStatus() == BillingStatus.PAID) {
-            entity.setPaymentDate(LocalDate.now());
-            entity.setPaymentMethod(dto.getPaymentMethod());
-            generationNextBills(entity);
+            nextBillsService.generationNextBills(entity);
         }
         return modelMapper.map(entity, BillDto.class);
-    }
-
-    // Função para criar a próxima fatura
-    private void generationNextBills(BillEntity bill) {
-        BillEntity newBill = new BillEntity();
-        newBill.setDueDate(bill.getDueDate().plusMonths(1));
-        newBill.setAmount(bill.getAmount());
-        newBill.setStatus(BillingStatus.PENDING);
-        newBill.setCustomer(bill.getCustomer());
-
-        billRepository.save(newBill);
     }
 
     // Deletar faturamento

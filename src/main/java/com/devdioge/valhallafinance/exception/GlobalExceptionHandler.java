@@ -2,10 +2,12 @@ package com.devdioge.valhallafinance.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @RestControllerAdvice
@@ -14,9 +16,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateElementException.class)
     public ResponseEntity<ResponseError> handleDuplicateElement(DuplicateElementException e) {
         var response = new ResponseError(
-                e.getMessage(),
+                LocalDateTime.now(),
                 HttpStatus.CONFLICT,
-                LocalDateTime.now()
+                e.getMessage()
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
@@ -24,9 +26,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<ResponseError> handleNoSuchElement(NoSuchElementException e) {
         var response = new ResponseError(
-                e.getMessage(),
+                LocalDateTime.now(),
                 HttpStatus.NOT_FOUND,
-                LocalDateTime.now()
+                e.getMessage()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
@@ -34,11 +36,24 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ElementNotFoundException.class)
     public ResponseEntity<ResponseError> handleElementNotFound(ElementNotFoundException e) {
         var response = new ResponseError(
-                e.getMessage(),
+                LocalDateTime.now(),
                 HttpStatus.NOT_FOUND,
-                LocalDateTime.now()
+                e.getMessage()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ResponseError> handleValidationExceptions(MethodArgumentNotValidException e) {
+        var response = new ResponseError(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST,
+                e.getBindingResult().getFieldErrors().stream()
+                        .map(error -> error.getDefaultMessage())
+                        .toList()
+                        .toString()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
 

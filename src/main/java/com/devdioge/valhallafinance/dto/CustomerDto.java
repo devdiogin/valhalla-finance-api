@@ -23,7 +23,7 @@ public class CustomerDto {
     @CPF(message = "CPF inválido")
     private String legalRepresentativeDocument;
     @NotBlank(message = "Telefone é obrigatório")
-    @Pattern(regexp = "\\d{10,11}")
+    @Pattern(regexp = "\\d{10,11}", message = "Deve conter entre 10 e 11 números")
     private String phone;
     @NotBlank(message = "E-mail é obrigatório")
     @Email(message = "E-mail inválido")

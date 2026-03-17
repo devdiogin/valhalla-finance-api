@@ -16,7 +16,6 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class BillDto {
     private Long id;
-    @NotNull(message = "Data de vecimento é obrigatória")
     private LocalDate dueDate;
     @NotNull
     @Positive(message = "O valor deve ser positivo")

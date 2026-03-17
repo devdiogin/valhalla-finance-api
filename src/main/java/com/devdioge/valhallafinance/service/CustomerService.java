@@ -5,16 +5,13 @@ import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
+import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
-
 
 @Service
 public class CustomerService {
@@ -25,12 +22,17 @@ public class CustomerService {
     @Autowired
     private ModelMapper modelMapper;
 
+    // Construtor para Pasta de Test
+    public CustomerService(CustomerRepository customerRepository, ModelMapper modelMapper) {
+        this.customerRepository = customerRepository;
+        this.modelMapper = modelMapper;
+    }
+
     // Buscar todos Clientes
     @Transactional(readOnly = true)
-    public List<CustomerDto> findAll() {
-        List<CustomerEntity> result = customerRepository.findAll();
-       return result.stream().map(customerEntity -> modelMapper.map(customerEntity, CustomerDto.class))
-               .collect(Collectors.toList());
+    public Page<CustomerDto> findAll(Pageable pageable) {
+        Page<CustomerEntity> result = customerRepository.findAll(pageable);
+       return result.map(customerEntity -> modelMapper.map(customerEntity, CustomerDto.class));
     }
 
     // Buscar Cliente por id
@@ -96,9 +98,6 @@ public class CustomerService {
         }
         var customerEntity = modelMapper.map(dto, CustomerEntity.class);
 
-        System.out.println("EMAIL DTO: " + dto.getEmail());
-        System.out.println("EMAIL ENTITY: " + customerEntity.getEmail());
-
         customerRepository.save(customerEntity);
         return modelMapper.map(customerEntity, CustomerDto.class);
     }
@@ -131,7 +130,7 @@ public class CustomerService {
     @Transactional
     public void delete(Long id) {
         if (!customerRepository.existsById(id)) {
-             throw new ElementNotFoundException("Cliente com ID: " + id + "não com encontrado");
+             throw new ElementNotFoundException("Cliente com ID: " + id + " não com encontrado");
         }
         customerRepository.deleteById(id);
     }

@@ -11,10 +11,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequestMapping("/customer")
@@ -25,8 +21,8 @@ public class CustomerController {
 
     // Buscar todos Clientes
     @GetMapping
-    public ResponseEntity<List<CustomerDto>> findAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
-        List<CustomerDto> customerDto = customerService.findAll();
+    public ResponseEntity<Page<CustomerDto>> findAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+        Page<CustomerDto> customerDto = customerService.findAll(pageable);
         return ResponseEntity.ok().body(customerDto);
     }
 

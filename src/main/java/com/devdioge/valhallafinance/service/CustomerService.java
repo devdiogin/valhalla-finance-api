@@ -4,6 +4,7 @@ import com.devdioge.valhallafinance.dto.CustomerDto;
 import com.devdioge.valhallafinance.entity.CustomerEntity;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
+import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -27,6 +28,7 @@ public class CustomerService {
         this.customerRepository = customerRepository;
         this.modelMapper = modelMapper;
     }
+
 
     // Buscar todos Clientes
     @Transactional(readOnly = true)

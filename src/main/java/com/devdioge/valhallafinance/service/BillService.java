@@ -30,6 +30,12 @@ public class BillService {
     @Autowired
     private NextBillsService nextBillsService;
 
+    // Construtor para Pasta de Test
+    public BillService(BillRepository billRepository, ModelMapper modelMapper) {
+        this.billRepository = billRepository;
+        this.modelMapper = modelMapper;
+    }
+
     // Buscar todos faturamentos
     @Transactional(readOnly = true)
     public List<BillDto> findAll() {

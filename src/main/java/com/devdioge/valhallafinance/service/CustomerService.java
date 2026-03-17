@@ -107,7 +107,8 @@ public class CustomerService {
     // Atualizar dados do Cliente
     @Transactional
     public CustomerDto update(Long id, CustomerDto dto) {
-        var customerEntity = customerRepository.getReferenceById(id);
+        var customerEntity = customerRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: " + id + " não encontrado"));
         customerEntity.setName(dto.getName());
         customerEntity.setLegalRepresentative(dto.getLegalRepresentative());
         customerEntity.setLegalRepresentativeDocument(dto.getLegalRepresentativeDocument());
@@ -121,7 +122,8 @@ public class CustomerService {
     // Atualizar dados do Cliente Parcialmente
     @Transactional
     public CustomerDto partialUpdate(Long id, CustomerDto dto) {
-        var customerEntity = customerRepository.getReferenceById(id);
+        var customerEntity = customerRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: " + id + " não encontrado"));
         customerEntity.setPhone(dto.getPhone());
         customerEntity.setEmail(dto.getEmail());
         customerRepository.save(customerEntity);

@@ -40,5 +40,4 @@ public class BillEntity {
 
     @ManyToOne
     private CustomerEntity customer;
-
 }

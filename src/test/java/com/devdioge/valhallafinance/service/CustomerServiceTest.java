@@ -56,8 +56,12 @@ class CustomerServiceTest {
 
         // Assert
         Assertions.assertNotNull(result);
-        Assertions.assertEquals(entity.getName(), result.getName());
-        Assertions.assertEquals(entity.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
+        Assertions.assertEquals(dto.getName(), result.getName());
+        Assertions.assertEquals(dto.getLegalRepresentative(), result.getLegalRepresentative());
+        Assertions.assertEquals(dto.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
+        Assertions.assertEquals(dto.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
+        Assertions.assertEquals(dto.getPhone(), result.getPhone());
+        Assertions.assertEquals(dto.getEmail(), result.getEmail());
 
     }
 
@@ -290,6 +294,9 @@ class CustomerServiceTest {
         Assertions.assertEquals(dto.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
         Assertions.assertEquals(dto.getPhone(), result.getPhone());
         Assertions.assertEquals(dto.getEmail(), result.getEmail());
+
+        Mockito.verify(customerRepository).findById(entity.getId());
+        Mockito.verify(customerRepository).save(Mockito.any());
     }
 
     @Test
@@ -322,8 +329,10 @@ class CustomerServiceTest {
         Assertions.assertNotNull(result);
         Assertions.assertEquals(dto.getPhone(), result.getPhone());
         Assertions.assertEquals(dto.getEmail(), result.getEmail());
-    }
 
+        Mockito.verify(customerRepository).findById(entity.getId());
+        Mockito.verify(customerRepository).save(Mockito.any());
+    }
 
     @Test
     @DisplayName("Deve deletar cliente quando ID for encontrado")
@@ -336,7 +345,6 @@ class CustomerServiceTest {
 
         // Assert
         Mockito.verify(customerRepository).deleteById(1L);
-
     }
 
     @Test

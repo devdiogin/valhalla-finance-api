@@ -31,8 +31,9 @@ public class BillService {
     private NextBillsService nextBillsService;
 
     // Construtor para Pasta de Test
-    public BillService(BillRepository billRepository, ModelMapper modelMapper) {
+    public BillService(BillRepository billRepository, CustomerRepository customerRepository, ModelMapper modelMapper) {
         this.billRepository = billRepository;
+        this.customerRepository = customerRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -121,7 +122,8 @@ public class BillService {
     // Atualiza Dados do faturamento
     @Transactional
     public BillDto update(Long id, BillDto dto) {
-        BillEntity bill = billRepository.getReferenceById(id);
+        BillEntity bill = billRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Nenhuma fatura com Id: '" + id + " não encontrado"));
         bill.setDueDate(dto.getDueDate());
         bill.setAmount(dto.getAmount());
         bill.setPaymentDate(dto.getPaymentDate());
@@ -135,13 +137,14 @@ public class BillService {
     // Atualizar Dados Parcialmente (Status)
     @Transactional
     public BillDto partialUpdate(Long id, BillDto dto) {
-        BillEntity entity = billRepository.getReferenceById(id);
-        entity.setStatus(dto.getStatus());
+        var bill = billRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Nenhuma fatura com Id: '" + id + " não encontrado"));
+        bill.setStatus(dto.getStatus());
         // Se a fatura for paga, gerar nova fatura
-        if (entity.getStatus() == BillingStatus.PAID) {
-            nextBillsService.generationNextBills(entity);
+        if (bill.getStatus() == BillingStatus.PAID) {
+            nextBillsService.generationNextBills(bill);
         }
-        return modelMapper.map(entity, BillDto.class);
+        return modelMapper.map(bill, BillDto.class);
     }
 
     // Deletar faturamento

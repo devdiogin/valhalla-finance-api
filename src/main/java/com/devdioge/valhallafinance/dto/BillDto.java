@@ -23,4 +23,5 @@ public class BillDto {
     private LocalDate paymentDate;
     private BillingStatus status;
     private PaymentMethod paymentMethod;
+    private Long customerId;
 }

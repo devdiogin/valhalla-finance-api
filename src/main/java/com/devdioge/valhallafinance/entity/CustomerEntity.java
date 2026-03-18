@@ -1,5 +1,6 @@
 package com.devdioge.valhallafinance.entity;
 
+import com.devdioge.valhallafinance.dto.BillDto;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -39,4 +40,5 @@ public class CustomerEntity {
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     private List<BillEntity> billings = new ArrayList<>();
+
 }

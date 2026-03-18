@@ -267,6 +267,65 @@ class CustomerServiceTest {
     }
 
     @Test
+    @DisplayName("Atualizando dados do cliente")
+    void clientUpdateSuccessfully() {
+        // Arrange
+        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+
+        var entity = new CustomerEntity();
+        entity.setId(1L);
+
+        Mockito.when(customerRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
+        Mockito.when(customerRepository.save(Mockito.any())).thenReturn(entity);
+
+        // Act
+        var result = customerService.update(entity.getId(), dto);
+
+        // Assert
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto.getName(), result.getName());
+        Assertions.assertEquals(dto.getLegalRepresentative(), result.getLegalRepresentative());
+        Assertions.assertEquals(dto.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
+        Assertions.assertEquals(dto.getLegalRepresentativeDocument(), result.getLegalRepresentativeDocument());
+        Assertions.assertEquals(dto.getPhone(), result.getPhone());
+        Assertions.assertEquals(dto.getEmail(), result.getEmail());
+    }
+
+    @Test
+    @DisplayName("Deve Lançar exceção quando ID do cliente não for encontrado")
+    void shouldThrowAnExceptionWhenClientIsNotFoundToUpdate() {
+        // Arrange
+        Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
+
+        // Act + Assert
+        Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.update(1L, new CustomerDto()));
+    }
+
+    @Test
+    @DisplayName("Atualizando dados parcial do cliente")
+    void clientPartialUpdateSuccessfully() {
+        // Arrange
+        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+
+        var entity = new CustomerEntity();
+        entity.setId(1L);
+
+        Mockito.when(customerRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
+        Mockito.when(customerRepository.save(Mockito.any())).thenReturn(entity);
+
+        // Act
+        var result = customerService.partialUpdate(entity.getId(), dto);
+
+        // Assert
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto.getPhone(), result.getPhone());
+        Assertions.assertEquals(dto.getEmail(), result.getEmail());
+    }
+
+
+    @Test
     @DisplayName("Deve deletar cliente quando ID for encontrado")
     void shouldReturnIdWhenFoundToDelete() {
         // Arrange

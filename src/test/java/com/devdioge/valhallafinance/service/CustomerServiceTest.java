@@ -1,9 +1,9 @@
 package com.devdioge.valhallafinance.service;
 
 import com.devdioge.valhallafinance.dto.CustomerRequestDto;
-import com.devdioge.valhallafinance.model.CustomerEntity;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
+import com.devdioge.valhallafinance.model.CustomerEntity;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +16,6 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
 
-import java.util.ArrayList;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
@@ -39,8 +38,8 @@ class CustomerServiceTest {
     @DisplayName("Cliente criado com sucesso")
     void clientCreatedSuccessfully() {
         // Arrange
-        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+        var dto = new CustomerRequestDto("Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com");
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -69,8 +68,8 @@ class CustomerServiceTest {
     @DisplayName("Deve lançar exceção quando nome do cliente já existir")
     void throwExceptionWhenNameAlreadyExists() {
         // Arrange
-        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+        var dto = new CustomerRequestDto("Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com");
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -86,8 +85,8 @@ class CustomerServiceTest {
     @DisplayName("Deve lançar exceção quando documento do cliente já existir")
     void throwExceptionWhenDocumentAlreadyExists() {
         // Arrange
-        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+        var dto = new CustomerRequestDto("Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com");
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -221,7 +220,7 @@ class CustomerServiceTest {
         var entity = new CustomerEntity();
         entity.setPhone("34999999999");
 
-        Mockito.when(customerRepository.findByPhone(entity.getPhone())).thenReturn(Optional.of(entity));
+        Mockito.when(customerRepository.findByPhoneIgnoreCase(entity.getPhone())).thenReturn(Optional.of(entity));
 
         // Act
         var result = customerService.findByPhone(entity.getPhone());
@@ -229,14 +228,14 @@ class CustomerServiceTest {
         Assertions.assertNotNull(result);
         Assertions.assertEquals(entity.getPhone(), result.getPhone());
 
-        Mockito.verify(customerRepository).findByPhone("34999999999");
+        Mockito.verify(customerRepository).findByPhoneIgnoreCase("34999999999");
     }
 
     @Test
     @DisplayName("Deve lançar exceção quando telefone do cliente não for encontrado")
     void shouldThrowExceptionWhenPhoneNotFound() {
         // Arrange
-        Mockito.when(customerRepository.findByPhone("34999999999")).thenReturn(Optional.empty());
+        Mockito.when(customerRepository.findByPhoneIgnoreCase("34999999999")).thenReturn(Optional.empty());
 
         // Act + Assert
         Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.findByPhone("34999999999"));
@@ -274,8 +273,8 @@ class CustomerServiceTest {
     @DisplayName("Atualizando dados do cliente")
     void clientUpdateSuccessfully() {
         // Arrange
-        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+        var dto = new CustomerRequestDto("Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com");
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -313,8 +312,8 @@ class CustomerServiceTest {
     @DisplayName("Atualizando dados parcial do cliente")
     void clientPartialUpdateSuccessfully() {
         // Arrange
-        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com", new ArrayList<>());
+        var dto = new CustomerRequestDto("Diogenes", "Diogenes",
+                "12345678925", "34999999999", "email@test.com");
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -338,7 +337,7 @@ class CustomerServiceTest {
     @DisplayName("Deve deletar cliente quando ID for encontrado")
     void shouldReturnIdWhenFoundToDelete() {
         // Arrange
-        Mockito.when(customerRepository.existsById(1L)).thenReturn(true);
+        Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.of(new CustomerEntity()));
 
         // Act
         customerService.delete(1L);
@@ -351,7 +350,7 @@ class CustomerServiceTest {
     @DisplayName("Deve Lançar exceção quando ID do cliente não for encontrado")
     void shouldThrowAnExceptionWhenIdIsNotFoundToDelete() {
         // Arrange
-        Mockito.when(customerRepository.existsById(1L)).thenReturn(false);
+        Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
 
         // Act + Assert
         Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.delete(1L));

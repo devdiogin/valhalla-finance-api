@@ -18,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
+import org.springframework.ui.Model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -33,6 +34,9 @@ class BillServiceTest {
     @Mock
     private CustomerRepository customerRepository;
 
+    @Mock
+    private NextBillsService nextBillsService;
+
     @InjectMocks
     private BillService billService;
 
@@ -40,7 +44,7 @@ class BillServiceTest {
     @BeforeEach
     void setup() {
         var modelMapper = new ModelMapper();
-        billService = new BillService(billRepository, customerRepository, modelMapper);
+        billService = new BillService(billRepository, customerRepository, modelMapper, nextBillsService);
     }
 
     @Test
@@ -50,7 +54,7 @@ class BillServiceTest {
         var customerEntity = new CustomerEntity();
         customerEntity.setId(1L);
 
-        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, customerEntity.getId());
+        var dto = new BillRequestDto(null, new BigDecimal("150.00"), null, null, null);
 
         LocalDate today = LocalDate.now();
         LocalDate dueDate = today.plusMonths(1);
@@ -87,7 +91,7 @@ class BillServiceTest {
         // Arrange
         Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
 
-        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
+        var dto = new BillRequestDto(null, new BigDecimal("150.00"), null, null, null);
 
         // Act + Assert
         Assertions.assertThrows(ElementNotFoundException.class, () -> billService.create(1L, dto));
@@ -218,7 +222,7 @@ class BillServiceTest {
     @DisplayName("Atualizando fatura")
     void billUpdateSuccessfully() {
         // Arrange
-        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
+        var dto = new BillRequestDto(null, new BigDecimal("150.00"), null, null, null);
 
         var billEntity = new BillEntity();
         billEntity.setId(1L);
@@ -245,7 +249,7 @@ class BillServiceTest {
     @DisplayName("Deve deletar fatura quando ID for encontrado")
     void shouldReturnIdWhenFoundToDelete() {
         // Arrange
-        Mockito.when(billRepository.existsById(1L)).thenReturn(true);
+        Mockito.when(billRepository.findById(1L)).thenReturn(Optional.of(new BillEntity()));
 
         // Act
         billService.delete(1L);
@@ -258,7 +262,7 @@ class BillServiceTest {
     @DisplayName("Deve Lançar exceção quando ID da fatura não for encontrado")
     void shouldThrowAnExceptionWhenIdIsNotFoundToDelete() {
         // Arrange
-        Mockito.when(billRepository.existsById(1L)).thenReturn(false);
+        Mockito.when(billRepository.findById(1L)).thenReturn(Optional.empty());
 
         // Act + Assert
         Assertions.assertThrows(ElementNotFoundException.class, () -> billService.delete(1L));

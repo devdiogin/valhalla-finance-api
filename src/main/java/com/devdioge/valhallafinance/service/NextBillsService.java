@@ -1,16 +1,17 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.entity.BillEntity;
-import com.devdioge.valhallafinance.enums.BillingStatus;
+import com.devdioge.valhallafinance.model.BillEntity;
+import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.repository.BillRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+@RequiredArgsConstructor
 @Component
 public class NextBillsService {
 
-    @Autowired
-    private BillRepository billRepository;
+    private final BillRepository billRepository;
 
     public void generationNextBills(BillEntity bill) {
         BillEntity newBill = new BillEntity();

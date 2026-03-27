@@ -1,7 +1,7 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.CustomerDto;
-import com.devdioge.valhallafinance.entity.CustomerEntity;
+import com.devdioge.valhallafinance.dto.CustomerRequestDto;
+import com.devdioge.valhallafinance.model.CustomerEntity;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
@@ -39,7 +39,7 @@ class CustomerServiceTest {
     @DisplayName("Cliente criado com sucesso")
     void clientCreatedSuccessfully() {
         // Arrange
-        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
                 "12345678925", "34999999999", "email@test.com", new ArrayList<>());
 
         var entity = new CustomerEntity();
@@ -69,7 +69,7 @@ class CustomerServiceTest {
     @DisplayName("Deve lançar exceção quando nome do cliente já existir")
     void throwExceptionWhenNameAlreadyExists() {
         // Arrange
-        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
                 "12345678925", "34999999999", "email@test.com", new ArrayList<>());
 
         var entity = new CustomerEntity();
@@ -86,7 +86,7 @@ class CustomerServiceTest {
     @DisplayName("Deve lançar exceção quando documento do cliente já existir")
     void throwExceptionWhenDocumentAlreadyExists() {
         // Arrange
-        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
                 "12345678925", "34999999999", "email@test.com", new ArrayList<>());
 
         var entity = new CustomerEntity();
@@ -274,7 +274,7 @@ class CustomerServiceTest {
     @DisplayName("Atualizando dados do cliente")
     void clientUpdateSuccessfully() {
         // Arrange
-        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
                 "12345678925", "34999999999", "email@test.com", new ArrayList<>());
 
         var entity = new CustomerEntity();
@@ -306,14 +306,14 @@ class CustomerServiceTest {
         Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
 
         // Act + Assert
-        Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.update(1L, new CustomerDto()));
+        Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.update(1L, new CustomerRequestDto()));
     }
 
     @Test
     @DisplayName("Atualizando dados parcial do cliente")
     void clientPartialUpdateSuccessfully() {
         // Arrange
-        var dto = new CustomerDto(null, "Diogenes", "Diogenes",
+        var dto = new CustomerRequestDto(null, "Diogenes", "Diogenes",
                 "12345678925", "34999999999", "email@test.com", new ArrayList<>());
 
         var entity = new CustomerEntity();

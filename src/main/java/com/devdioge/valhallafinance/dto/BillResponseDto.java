@@ -1,24 +1,22 @@
 package com.devdioge.valhallafinance.dto;
 
-import com.devdioge.valhallafinance.enums.BillingStatus;
-import com.devdioge.valhallafinance.enums.PaymentMethod;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import com.devdioge.valhallafinance.model.enums.BillingStatus;
+import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-@Data
-@NoArgsConstructor
+@Getter
+@Setter
 @AllArgsConstructor
-public class BillDto {
+@NoArgsConstructor
+public class BillResponseDto {
     private Long id;
     private LocalDate dueDate;
-    @NotNull
-    @Positive(message = "O valor deve ser positivo")
     private BigDecimal amount;
     private LocalDate paymentDate;
     private BillingStatus status;

@@ -1,16 +1,13 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.BillDto;
-import com.devdioge.valhallafinance.dto.CustomerDto;
-import com.devdioge.valhallafinance.entity.BillEntity;
-import com.devdioge.valhallafinance.entity.CustomerEntity;
-import com.devdioge.valhallafinance.enums.BillingStatus;
-import com.devdioge.valhallafinance.enums.PaymentMethod;
-import com.devdioge.valhallafinance.exception.DuplicateElementException;
+import com.devdioge.valhallafinance.dto.BillRequestDto;
+import com.devdioge.valhallafinance.model.BillEntity;
+import com.devdioge.valhallafinance.model.CustomerEntity;
+import com.devdioge.valhallafinance.model.enums.BillingStatus;
+import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
-import jakarta.validation.constraints.Email;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -24,8 +21,6 @@ import org.modelmapper.ModelMapper;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.Month;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -55,7 +50,7 @@ class BillServiceTest {
         var customerEntity = new CustomerEntity();
         customerEntity.setId(1L);
 
-        var dto = new BillDto(null, null, new BigDecimal("150.00"), null, null, null, customerEntity.getId());
+        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, customerEntity.getId());
 
         LocalDate today = LocalDate.now();
         LocalDate dueDate = today.plusMonths(1);
@@ -92,7 +87,7 @@ class BillServiceTest {
         // Arrange
         Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
 
-        var dto = new BillDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
+        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
 
         // Act + Assert
         Assertions.assertThrows(ElementNotFoundException.class, () -> billService.create(1L, dto));
@@ -223,7 +218,7 @@ class BillServiceTest {
     @DisplayName("Atualizando fatura")
     void billUpdateSuccessfully() {
         // Arrange
-        var dto = new BillDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
+        var dto = new BillRequestDto(null, null, new BigDecimal("150.00"), null, null, null, 1L);
 
         var billEntity = new BillEntity();
         billEntity.setId(1L);

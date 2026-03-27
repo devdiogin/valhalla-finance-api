@@ -39,7 +39,7 @@ class CustomerServiceTest {
     void clientCreatedSuccessfully() {
         // Arrange
         var dto = new CustomerRequestDto("Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com");
+                "12345678925", "34999999999", "email@test.com", true);
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -69,7 +69,7 @@ class CustomerServiceTest {
     void throwExceptionWhenNameAlreadyExists() {
         // Arrange
         var dto = new CustomerRequestDto("Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com");
+                "12345678925", "34999999999", "email@test.com", true);
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -86,7 +86,7 @@ class CustomerServiceTest {
     void throwExceptionWhenDocumentAlreadyExists() {
         // Arrange
         var dto = new CustomerRequestDto("Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com");
+                "12345678925", "34999999999", "email@test.com", true);
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -274,7 +274,7 @@ class CustomerServiceTest {
     void clientUpdateSuccessfully() {
         // Arrange
         var dto = new CustomerRequestDto("Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com");
+                "12345678925", "34999999999", "email@test.com", true);
 
         var entity = new CustomerEntity();
         entity.setId(1L);
@@ -313,7 +313,7 @@ class CustomerServiceTest {
     void clientPartialUpdateSuccessfully() {
         // Arrange
         var dto = new CustomerRequestDto("Diogenes", "Diogenes",
-                "12345678925", "34999999999", "email@test.com");
+                "12345678925", "34999999999", "email@test.com", true);
 
         var entity = new CustomerEntity();
         entity.setId(1L);

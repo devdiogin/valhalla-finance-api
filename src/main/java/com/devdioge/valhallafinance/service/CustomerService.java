@@ -105,6 +105,7 @@ public class CustomerService {
         customerEntity.setLegalRepresentativeDocument(dto.getLegalRepresentativeDocument());
         customerEntity.setPhone(dto.getPhone());
         customerEntity.setEmail(dto.getEmail());
+        customerEntity.setActive(dto.getActive());
 
         customerRepository.save(customerEntity);
         return modelMapper.map(customerEntity, CustomerRequestDto.class);
@@ -123,11 +124,24 @@ public class CustomerService {
         return modelMapper.map(customerEntity, CustomerRequestDto.class);
     }
 
+    // Atualizar status do cliente
+    @Transactional
+    public CustomerRequestDto partialUpdateStatus(Long id, CustomerRequestDto dto) {
+        var customerEntity = customerRepository.findById(id)
+                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+
+        customerEntity.setActive(dto.getActive());
+
+        customerRepository.save(customerEntity);
+        return modelMapper.map(customerEntity, CustomerRequestDto.class);
+    }
+
     // Deletar cliente
     @Transactional
     public void delete(Long id) {
-        customerRepository.findById(id)
+        var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
-        customerRepository.deleteById(id);
+        customerEntity.delete(id);
     }
+
 }

@@ -90,6 +90,13 @@ public class CustomerController {
         return ResponseEntity.ok(customerDto);
     }
 
+    // Atulizar status do Cliente
+    @PatchMapping("/active/{id}")
+    public ResponseEntity<CustomerRequestDto> partialUpdateStatus(@PathVariable Long id, @RequestBody CustomerRequestDto dto) {
+        var customerDto = customerService.partialUpdateStatus(id, dto);
+        return ResponseEntity.ok(customerDto);
+    }
+
     // Deletar Cliente
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {

@@ -18,5 +18,6 @@ public class CustomerResponseDto {
     private String legalRepresentativeDocument;
     private String phone;
     private String email;
+    private Boolean active;
     private List<BillRequestDto> billings;
 }

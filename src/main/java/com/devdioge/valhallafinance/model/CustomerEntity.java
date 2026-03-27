@@ -33,7 +33,13 @@ public class CustomerEntity {
     @Column(nullable = false)
     private String email;
 
+    @Column(nullable = false)
+    private Boolean active;
+
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     private List<BillEntity> billings = new ArrayList<>();
 
+    public void delete(Long id) {
+        this.active = false;
+    }
 }

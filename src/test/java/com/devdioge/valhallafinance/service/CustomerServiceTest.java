@@ -334,26 +334,35 @@ class CustomerServiceTest {
     }
 
     @Test
-    @DisplayName("Deve deletar cliente quando ID for encontrado")
-    void shouldReturnIdWhenFoundToDelete() {
+    @DisplayName("Deve desativar cliente quando ID for encontrado")
+    void shouldDeactivateCustomerWhenFound() {
+
         // Arrange
-        Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.of(new CustomerEntity()));
+        CustomerEntity entity = new CustomerEntity();
+        entity.setActive(true);
+
+        Mockito.when(customerRepository.findById(1L))
+                .thenReturn(Optional.of(entity));
 
         // Act
         customerService.delete(1L);
 
         // Assert
-        Mockito.verify(customerRepository).deleteById(1L);
+        Assertions.assertFalse(entity.getActive());
     }
 
     @Test
-    @DisplayName("Deve Lançar exceção quando ID do cliente não for encontrado")
+    @DisplayName("Deve lançar exceção quando ID do cliente não for encontrado")
     void shouldThrowAnExceptionWhenIdIsNotFoundToDelete() {
+
         // Arrange
-        Mockito.when(customerRepository.findById(1L)).thenReturn(Optional.empty());
+        Mockito.when(customerRepository.findById(1L))
+                .thenReturn(Optional.empty());
 
         // Act + Assert
-        Assertions.assertThrows(ElementNotFoundException.class, () -> customerService.delete(1L));
+        Assertions.assertThrows(
+                ElementNotFoundException.class,
+                () -> customerService.delete(1L)
+        );
     }
-
 }

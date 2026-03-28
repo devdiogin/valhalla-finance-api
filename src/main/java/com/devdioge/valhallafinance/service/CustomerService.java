@@ -22,8 +22,8 @@ public class CustomerService {
 
     // Buscar todos Clientes
     @Transactional(readOnly = true)
-    public Page<CustomerResponseDto> findAll(Pageable pageable) {
-        Page<CustomerEntity> result = customerRepository.findAll(pageable);
+    public Page<CustomerResponseDto> findAllByIsActive(Pageable pageable) {
+        Page<CustomerEntity> result = customerRepository.findAllByActiveTrue(pageable);
        return result.map(customerEntity -> modelMapper.map(customerEntity, CustomerResponseDto.class));
     }
 

@@ -105,7 +105,7 @@ public class CustomerController {
             @ApiResponse(responseCode = "404", description = "Cliente já existe", content = @Content)
     })
     @PostMapping
-    public ResponseEntity<CustomerRequestDto> create(@RequestBody @Valid CustomerRequestDto dto) {
+    public ResponseEntity<CustomerResponseDto> create(@RequestBody @Valid CustomerRequestDto dto) {
         var customerDto = customerService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(customerDto);
     }
@@ -116,7 +116,7 @@ public class CustomerController {
             @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     })
     @PutMapping("/{id}")
-    public ResponseEntity<CustomerRequestDto> update(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
+    public ResponseEntity<CustomerResponseDto> update(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
        var customerDto =  customerService.update(id, dto);
         return ResponseEntity.ok(customerDto);
     }
@@ -127,7 +127,7 @@ public class CustomerController {
             @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     })
     @PatchMapping("/{id}")
-    public ResponseEntity<CustomerRequestDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
+    public ResponseEntity<CustomerResponseDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
         var customerDto = customerService.partialUpdate(id, dto);
         return ResponseEntity.ok(customerDto);
     }
@@ -138,7 +138,7 @@ public class CustomerController {
             @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     })
     @PatchMapping("/active/{id}")
-    public ResponseEntity<CustomerRequestDto> partialUpdateStatus(@PathVariable Long id, @RequestBody CustomerRequestDto dto) {
+    public ResponseEntity<CustomerResponseDto> partialUpdateStatus(@PathVariable Long id, @RequestBody CustomerRequestDto dto) {
         var customerDto = customerService.partialUpdateStatus(id, dto);
         return ResponseEntity.ok(customerDto);
     }

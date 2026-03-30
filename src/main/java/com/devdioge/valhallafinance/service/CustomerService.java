@@ -81,7 +81,7 @@ public class CustomerService {
 
     // Inserir novo Cliente
     @Transactional
-    public CustomerRequestDto create(CustomerRequestDto dto) {
+    public CustomerResponseDto create(CustomerRequestDto dto) {
         if (customerRepository.existsByName(dto.getName())) {
             throw new DuplicateElementException("Cliente com nome '" + dto.getName() + "' já existe");
         }
@@ -91,12 +91,12 @@ public class CustomerService {
         var customerEntity = modelMapper.map(dto, CustomerEntity.class);
 
         customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerRequestDto.class);
+        return modelMapper.map(customerEntity, CustomerResponseDto.class);
     }
 
     // Atualizar dados do Cliente
     @Transactional
-    public CustomerRequestDto update(Long id, CustomerRequestDto dto) {
+    public CustomerResponseDto update(Long id, CustomerRequestDto dto) {
         var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
 
@@ -108,12 +108,12 @@ public class CustomerService {
         customerEntity.setActive(dto.getActive());
 
         customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerRequestDto.class);
+        return modelMapper.map(customerEntity, CustomerResponseDto.class);
     }
 
     // Atualizar dados do Cliente Parcialmente
     @Transactional
-    public CustomerRequestDto partialUpdate(Long id, CustomerRequestDto dto) {
+    public CustomerResponseDto partialUpdate(Long id, CustomerRequestDto dto) {
         var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
 
@@ -121,19 +121,19 @@ public class CustomerService {
         customerEntity.setEmail(dto.getEmail());
 
         customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerRequestDto.class);
+        return modelMapper.map(customerEntity, CustomerResponseDto.class);
     }
 
     // Atualizar status do cliente
     @Transactional
-    public CustomerRequestDto partialUpdateStatus(Long id, CustomerRequestDto dto) {
+    public CustomerResponseDto partialUpdateStatus(Long id, CustomerRequestDto dto) {
         var customerEntity = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
 
         customerEntity.setActive(dto.getActive());
 
         customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerRequestDto.class);
+        return modelMapper.map(customerEntity, CustomerResponseDto.class);
     }
 
     // Deletar cliente

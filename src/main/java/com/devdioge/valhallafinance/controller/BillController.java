@@ -73,8 +73,7 @@ public class BillController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @PostMapping("/{id}/billings")
     public ResponseEntity<BillRequestDto> create(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
-        var billDto = billService.create(id, dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(billDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(billService.create(id, dto));
     }
 
     @Operation(summary = "Atualizar dados da fatura")
@@ -82,8 +81,7 @@ public class BillController {
     @ApiResponse(responseCode = "404", description = "Fatura não encontrada", content = @Content)
     @PutMapping("/{id}")
     public ResponseEntity<BillRequestDto> update(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
-        BillRequestDto billRequestDto = billService.update(id, dto);
-        return ResponseEntity.ok(billRequestDto);
+        return ResponseEntity.ok( billService.update(id, dto));
     }
 
     @Operation(summary = "Atualizar status da fatura")
@@ -91,8 +89,7 @@ public class BillController {
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @PatchMapping("/{id}")
     public ResponseEntity<BillRequestDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
-        BillRequestDto billRequestDto = billService.partialUpdate(id, dto);
-        return ResponseEntity.ok(billRequestDto);
+        return ResponseEntity.ok(billService.partialUpdate(id, dto));
     }
 
     @Operation(summary = "Deletar fatura")

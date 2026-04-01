@@ -38,8 +38,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/id/{id}")
     public ResponseEntity<CustomerResponseDto> findById(@PathVariable Long id) {
-        var customerDto = customerService.findById(id);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.findById(id));
     }
 
     @Operation(summary = "Buscar Cliente por nome")
@@ -47,17 +46,15 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/name/{name}")
     public ResponseEntity<CustomerResponseDto> findByName(@PathVariable String name) {
-        var customerDto = customerService.findByName(name);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.findByName(name));
     }
 
     @Operation(summary = "Buscar Cliente por responsável legal")
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/legal-representative/{legalRepresentative}")
-    public ResponseEntity<CustomerResponseDto> findByLegalRepresentative(@PathVariable String legalRepresentative) {
-        var customerDto = customerService.findByLegalRepresentative(legalRepresentative);
-        return ResponseEntity.ok(customerDto);
+    public ResponseEntity<CustomerResponseDto> findByLegalRepresentative(@PathVariable String legalRepresentative) {;
+        return ResponseEntity.ok(customerService.findByLegalRepresentative(legalRepresentative));
     }
 
     @Operation(summary = "Buscar Cliente por documento do responsável legal")
@@ -65,8 +62,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/legal-representative-document/{document}")
     public ResponseEntity<CustomerResponseDto> findByLegalRepresentativeDocument(@PathVariable String document) {
-        var customerDto = customerService.findByLegalRepresentativeDocument(document);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.findByLegalRepresentativeDocument(document));
     }
 
     @Operation(summary = "Buscar Cliente por telefone")
@@ -74,8 +70,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/phone/{phone}")
     public ResponseEntity<CustomerResponseDto> findByPhone(@RequestParam String phone) {
-        var customerDto = customerService.findByPhone(phone);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.findByPhone(phone));
     }
 
     @Operation(summary = "Buscar Cliente por e-mail")
@@ -83,8 +78,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/email/{email}")
     public ResponseEntity<CustomerResponseDto> findByEmail(@RequestParam String email) {
-        var customerDto = customerService.findByEmail(email);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.findByEmail(email));
     }
 
     @Operation(summary = "Criar novo cliente")
@@ -92,8 +86,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente já existe", content = @Content)
     @PostMapping
     public ResponseEntity<CustomerResponseDto> create(@RequestBody @Valid CustomerRequestDto dto) {
-        var customerDto = customerService.create(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(customerDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(customerService.create(dto));
     }
 
     @Operation(summary = "Atualizar dados do Cliente")
@@ -101,8 +94,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @PutMapping("/{id}")
     public ResponseEntity<CustomerResponseDto> update(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
-       var customerDto =  customerService.update(id, dto);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.update(id, dto));
     }
 
     @Operation(summary = "Atualizar dados parcialmente do cliente")
@@ -110,8 +102,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @PatchMapping("/{id}")
     public ResponseEntity<CustomerResponseDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid CustomerRequestDto dto) {
-        var customerDto = customerService.partialUpdate(id, dto);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.partialUpdate(id, dto));
     }
 
     @Operation(summary = "Atualizar status do Cliente")
@@ -119,8 +110,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @PatchMapping("/active/{id}")
     public ResponseEntity<CustomerResponseDto> partialUpdateStatus(@PathVariable Long id, @RequestBody CustomerRequestDto dto) {
-        var customerDto = customerService.partialUpdateStatus(id, dto);
-        return ResponseEntity.ok(customerDto);
+        return ResponseEntity.ok(customerService.partialUpdateStatus(id, dto));
     }
 
     @Operation(summary = "Deletar cliente")

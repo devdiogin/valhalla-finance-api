@@ -33,10 +33,8 @@ public class BillController {
     }
 
     @Operation(summary = "Buscar faturas pelo Id do cliente")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Faturas encontradas"),
-            @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/{id}/billings")
     public ResponseEntity<List<BillResponseDto>> findByCustomerId(@PathVariable Long id) {
         List<BillResponseDto> billResponseDtoList = billService.findByCustomerId(id);
@@ -44,10 +42,8 @@ public class BillController {
     }
 
     @Operation(summary = "Buscar faturas por método de pagamento")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Faturas encontradas"),
-            @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @GetMapping("/payment-method/{paymentMethod}")
     public ResponseEntity<List<BillResponseDto>> findByPaymentMethod(@PathVariable PaymentMethod paymentMethod) {
         List<BillResponseDto> billResponseDtoList = billService.findByPaymentMethod(paymentMethod);
@@ -55,10 +51,8 @@ public class BillController {
     }
 
     @Operation(summary = "Buscar faturas por status")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Faturas encontradas"),
-            @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @GetMapping("/status/{status}")
     public ResponseEntity<List<BillResponseDto>> findByStatus(@PathVariable BillingStatus status) {
         List<BillResponseDto> billResponseDtoList = billService.findByStatus(status);
@@ -66,10 +60,8 @@ public class BillController {
     }
 
     @Operation(summary = "Buscar faturas por mês e ano de vencimento")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Faturas encontradas"),
-            @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @GetMapping("/due-date/{month}/{year}")
     public ResponseEntity<List<BillResponseDto>> findByMonthAndYear(@PathVariable Long month, @PathVariable Long year) {
         List<BillResponseDto> billResponseDtoList = billService.findByMonthAndYear(month, year);
@@ -77,10 +69,8 @@ public class BillController {
     }
 
     @Operation(summary = "Criar fatura para um cliente")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Fatura criada com sucesso"),
-            @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
-    })
+    @ApiResponse(responseCode = "201", description = "Fatura criada com sucesso")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @PostMapping("/{id}/billings")
     public ResponseEntity<BillRequestDto> create(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
         var billDto = billService.create(id, dto);
@@ -88,10 +78,8 @@ public class BillController {
     }
 
     @Operation(summary = "Atualizar dados da fatura")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Fatura encontrada"),
-            @ApiResponse(responseCode = "404", description = "Fatura não encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Fatura encontrada")
+    @ApiResponse(responseCode = "404", description = "Fatura não encontrada", content = @Content)
     @PutMapping("/{id}")
     public ResponseEntity<BillRequestDto> update(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
         BillRequestDto billRequestDto = billService.update(id, dto);
@@ -99,10 +87,8 @@ public class BillController {
     }
 
     @Operation(summary = "Atualizar status da fatura")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Fatura encontrada"),
-            @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Fatura encontrada")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @PatchMapping("/{id}")
     public ResponseEntity<BillRequestDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
         BillRequestDto billRequestDto = billService.partialUpdate(id, dto);
@@ -110,10 +96,8 @@ public class BillController {
     }
 
     @Operation(summary = "Deletar fatura")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Faturas deletada"),
-            @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    })
+    @ApiResponse(responseCode = "204", description = "Faturas deletada")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         billService.delete(id);

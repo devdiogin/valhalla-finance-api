@@ -6,10 +6,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import org.hibernate.validator.constraints.br.CPF;
 
+import java.time.LocalDate;
+
 @Schema(description = "Dados para criação/atualização de cliente")
 public record CustomerRequestDto(@Schema(description = "Nome do Aluno", example = "Lucca")
                                  @NotBlank(message = "Nome é obrigatório")
                                  String name,
+
+                                 @Schema(description = "Data de nascimento", example = "2007-04-30")
+                                 LocalDate dateOfBirth,
 
                                  @Schema(description = "Nome do Responsável", example = "Willy di Rita")
                                  @NotBlank(message = "Nome do responsável é obrigatório")

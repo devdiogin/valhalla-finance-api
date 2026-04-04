@@ -66,6 +66,7 @@ public class BillService {
     }
 
     // Buscar faturas pelo valor
+    @Transactional(readOnly = true)
     public List<BillResponseDto> findByAmount(BigDecimal amount) {
         var billings = billRepository.findByAmount(amount);
         if (billings.isEmpty()) {
@@ -84,12 +85,34 @@ public class BillService {
         return billMapper.toResponseList(billings);
     }
 
-    // Buscar faturamento em mes e ano
+    // Buscar faturamento data de vencimento
     @Transactional(readOnly = true)
-    public List<BillResponseDto> findByMonthAndYear(Long month, Long year) {
-        var billings = billRepository.findByMonthAndYear(month, year);
+    public List<BillResponseDto> findByDueDate(LocalDate dueDate) {
+        var billings = billRepository.findByDueDate(dueDate);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura do mês: '" + month + " de " + year + "' .");
+            throw new ElementNotFoundException("Nenhuma fatura encontrada: '" + dueDate);
+        }
+        return billMapper.toResponseList(billings);
+    }
+
+    // Buscar por dia e mes
+    @Transactional(readOnly = true)
+
+    public List<BillResponseDto> findByDayAndMonth(Integer day, Integer month) {
+        var billings = billRepository.findByDayAndMonth(day, month);
+        if (billings.isEmpty()) {
+            throw new ElementNotFoundException("Nenhuma fatura encontrada");
+        }
+        return billMapper.toResponseList(billings);
+    }
+
+    // Buscar por mes
+    @Transactional(readOnly = true)
+
+    public List<BillResponseDto> findByMonth(Integer month) {
+        var billings = billRepository.findByMonth(month);
+        if (billings.isEmpty()) {
+            throw new ElementNotFoundException("Nenhuma fatura encontrada");
         }
         return billMapper.toResponseList(billings);
     }

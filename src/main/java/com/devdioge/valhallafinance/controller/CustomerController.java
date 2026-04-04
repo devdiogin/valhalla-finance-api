@@ -17,6 +17,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.Inet4Address;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -61,6 +63,30 @@ public class CustomerController {
     @GetMapping("/name/{name}")
     public ResponseEntity<List<CustomerResponseDto>> findByName(@PathVariable String name) {
         return ResponseEntity.ok(customerService.findByNameContainingIgnoreCase(name));
+    }
+
+    @Operation(summary = "Buscar Cliente por data de nascimento")
+    @ApiResponse(responseCode = "200", description = "Cliente encontrado")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
+    @GetMapping("/date-birth/{date}")
+    public ResponseEntity<List<CustomerResponseDto>> findByDateOfBirth(@PathVariable LocalDate date) {
+        return ResponseEntity.ok(customerService.findByDateOfBirth(date));
+    }
+
+    @Operation(summary = "Buscar Cliente por dia e mes de nascimento")
+    @ApiResponse(responseCode = "200", description = "Cliente encontrado")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
+    @GetMapping("/day-month/{day}/{month}")
+    public ResponseEntity<List<CustomerResponseDto>> findByDayAndMonth(@PathVariable Integer day, @PathVariable Integer month) {
+        return ResponseEntity.ok(customerService.findByDayAndMonth(day, month));
+    }
+
+    @Operation(summary = "Buscar Cliente por mes de nascimento")
+    @ApiResponse(responseCode = "200", description = "Cliente encontrado")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
+    @GetMapping("month/{month}")
+    public ResponseEntity<List<CustomerResponseDto>> findByDayAndMonth(@PathVariable Integer month) {
+        return ResponseEntity.ok(customerService.findByMonth(month));
     }
 
     @Operation(summary = "Buscar Cliente por responsável legal")

@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -63,6 +64,38 @@ public class CustomerService {
         var customers = customerRepository.findByNameContainingIgnoreCase(name);
         if (customers.isEmpty()) {
             throw new ElementNotFoundException("Cliente com nome: '" + name + "' nao encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
+    }
+
+    // Buscar por data de nascimento
+    @Transactional(readOnly = true)
+    public List<CustomerResponseDto> findByDateOfBirth(LocalDate date) {
+        var customers = customerRepository.findByDateOfBirth(date);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente com data de nascimento: '" + date + "' nao encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
+    }
+
+    // Buscar por dia e mes nascimento
+    @Transactional(readOnly = true)
+
+    public List<CustomerResponseDto> findByDayAndMonth(Integer day, Integer month) {
+        var customers = customerRepository.findByDayAndMonth(day, month);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente não encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
+    }
+
+    // Buscar por mes de nascimento
+    @Transactional(readOnly = true)
+
+    public List<CustomerResponseDto> findByMonth(Integer month) {
+        var customers = customerRepository.findByMonth(month);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente não encontrado.");
         }
         return customerMapper.toResponseList(customers);
     }

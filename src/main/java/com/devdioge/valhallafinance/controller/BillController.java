@@ -16,12 +16,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/bill")
 @RequiredArgsConstructor
-@Tag(name = "2 - Faturas", description = "Operações de faturas")
+@Tag(name = "2 - Cobranças", description = "Operações de cobranças")
 public class BillController {
 
     private final BillService billService;
@@ -62,18 +63,33 @@ public class BillController {
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @GetMapping("/status/{status}")
     public ResponseEntity<List<BillResponseDto>> findByStatus(@PathVariable BillingStatus status) {
-        List<BillResponseDto> billResponseDtoList = billService.findByStatus(status);
-        return ResponseEntity.ok(billResponseDtoList);
+        return ResponseEntity.ok(billService.findByStatus(status));
     }
 
-    @Operation(summary = "Buscar faturas por mês e ano de vencimento")
+    @Operation(summary = "Buscar faturas por data de vencimento")
     @ApiResponse(responseCode = "200", description = "Faturas encontradas")
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @GetMapping("/due-date/{month}/{year}")
-    public ResponseEntity<List<BillResponseDto>> findByMonthAndYear(@PathVariable Long month, @PathVariable Long year) {
-        List<BillResponseDto> billResponseDtoList = billService.findByMonthAndYear(month, year);
-        return ResponseEntity.ok(billResponseDtoList);
+    public ResponseEntity<List<BillResponseDto>> findByDueDate(@PathVariable LocalDate dueDate) {
+        return ResponseEntity.ok(billService.findByDueDate(dueDate));
     }
+
+    @Operation(summary = "Buscar faturas por dia e mes de vencimento")
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
+    @GetMapping("/day-month/{day}/{month}")
+    public ResponseEntity<List<BillResponseDto>> findByDayAndMonth(@PathVariable Integer day, @PathVariable Integer month) {
+        return ResponseEntity.ok(billService.findByDayAndMonth(day, month));
+    }
+
+    @Operation(summary = "Buscar faturas por mes de vencimento")
+    @ApiResponse(responseCode = "200", description = "Faturas encontradas")
+    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
+    @GetMapping("/day-month/{day}/{month}")
+    public ResponseEntity<List<BillResponseDto>> findByMonth(@PathVariable Integer month) {
+        return ResponseEntity.ok(billService.findByMonth(month));
+    }
+
 
     @Operation(summary = "Atualizar dados da fatura")
     @ApiResponse(responseCode = "200", description = "Fatura encontrada")

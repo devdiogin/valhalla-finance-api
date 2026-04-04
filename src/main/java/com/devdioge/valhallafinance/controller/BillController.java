@@ -1,17 +1,16 @@
 package com.devdioge.valhallafinance.controller;
 
-import com.devdioge.valhallafinance.dto.BillRequestDto;
-import com.devdioge.valhallafinance.dto.BillResponseDto;
+import com.devdioge.valhallafinance.dto.bill.BillRequestDto;
+import com.devdioge.valhallafinance.dto.bill.BillResponseDto;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/bill")
 @RequiredArgsConstructor
+@Tag(name = "2 - Faturas", description = "Operações de faturas")
 public class BillController {
 
     private final BillService billService;

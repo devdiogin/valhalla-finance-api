@@ -1,16 +1,15 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.BillRequestDto;
-import com.devdioge.valhallafinance.dto.BillResponseDto;
+import com.devdioge.valhallafinance.dto.bill.BillRequestDto;
+import com.devdioge.valhallafinance.dto.bill.BillResponseDto;
+import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.model.BillEntity;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.model.enums.PaymentMethod;
-import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,6 +1,6 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.CustomerRequestDto;
+import com.devdioge.valhallafinance.dto.customer.CustomerRequestDto;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.model.CustomerEntity;

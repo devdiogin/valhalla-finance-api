@@ -1,139 +1,145 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.CustomerRequestDto;
-import com.devdioge.valhallafinance.dto.CustomerResponseDto;
-import com.devdioge.valhallafinance.model.CustomerEntity;
+import com.devdioge.valhallafinance.dto.customer.CustomerRequestDto;
+import com.devdioge.valhallafinance.dto.customer.CustomerResponseDto;
 import com.devdioge.valhallafinance.exception.DuplicateElementException;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
+import com.devdioge.valhallafinance.mapper.CustomerMapper;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
-    private final ModelMapper modelMapper;
+    private final CustomerMapper customerMapper;
 
-    // Buscar todos Clientes
+    // Inserir novo Cliente
+    @Transactional
+    public CustomerResponseDto create(CustomerRequestDto dto) {
+        if (customerRepository.existsByName(dto.name())) {
+            throw new DuplicateElementException("Cliente com nome '" + dto.name() + "' já existe");
+        }
+        if (customerRepository.existsByLegalRepresentativeDocument(dto.legalRepresentativeDocument())) {
+            throw new DuplicateElementException("Cliente com documento: '" + dto.legalRepresentativeDocument() + "' ja existe");
+        }
+        var customer = customerMapper.toEntity(dto);
+        customer.setActive(true);
+
+        var saved = customerRepository.save(customer);
+        return customerMapper.toResponse(saved);
+    }
+
+    // Buscar todos Clientes ativos
     @Transactional(readOnly = true)
     public Page<CustomerResponseDto> findAllByIsActive(Pageable pageable) {
-        Page<CustomerEntity> result = customerRepository.findAllByActiveTrue(pageable);
-       return result.map(customerEntity -> modelMapper.map(customerEntity, CustomerResponseDto.class));
+        return customerRepository.findAllByActiveTrue(pageable).map(customerMapper::toResponse);
+    }
+
+    // Buscar Clientes inativos
+    @Transactional(readOnly = true)
+    public Page<CustomerResponseDto> findAllByIsInative(Pageable pageable) {
+        return customerRepository.findAllByActiveFalse(pageable).map(customerMapper::toResponse);
     }
 
     // Buscar Cliente por id
     @Transactional(readOnly = true)
     public CustomerResponseDto findById(Long id) {
-        var customerEntity = customerRepository.findById(id)
+        var customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' nao encontrado"));;
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+        return customerMapper.toResponse(customer);
     }
 
     // Buscar Cliente por nome
     @Transactional(readOnly = true)
-    public CustomerResponseDto findByName(String name) {
-        var customerEntity = customerRepository.findByNameIgnoreCase(name)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com nome: '" + name + "' nao encontrado."));
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
-
+    public List<CustomerResponseDto> findByNameContainingIgnoreCase(String name) {
+        var customers = customerRepository.findByNameContainingIgnoreCase(name);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente com nome: '" + name + "' nao encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
     }
 
     // Buscar Cliente por Responsavel
     @Transactional(readOnly = true)
-    public CustomerResponseDto findByLegalRepresentative(String legalRepresentative) {
-        var customerEntity = customerRepository.findByLegalRepresentativeIgnoreCase(legalRepresentative)
-                .orElseThrow(() -> new ElementNotFoundException("Responsavel: '" + legalRepresentative + "' nao encontrado."));
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+    public List<CustomerResponseDto> findByLegalRepresentativeContainingIgnoreCase(String legalRepresentative) {
+        var customers = customerRepository.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Responsavel: '" + legalRepresentative + "' nao encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
     }
 
     // Buscar cliente por documento
     @Transactional(readOnly = true)
     public CustomerResponseDto findByLegalRepresentativeDocument(String document) {
-        var customerEntity = customerRepository.findByLegalRepresentativeDocument(document)
+        var customer = customerRepository.findByLegalRepresentativeDocument(document)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com documento: '" + document + "' nao encontrado."));
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
-
+        return customerMapper.toResponse(customer);
     }
 
     // Buscar Cliente por telefone
     @Transactional(readOnly = true)
-    public CustomerResponseDto findByPhone(String phone) {
-        var customerEntity = customerRepository.findByPhoneIgnoreCase(phone)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com phone: '" + phone + "' não encontrado."));
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+    public List<CustomerResponseDto> findByPhoneContainingIgnoreCase(String phone) {
+        var customers = customerRepository.findByPhoneContainingIgnoreCase(phone);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente com phone: '" + phone + "' não encontrado.");
+        }
+        return customerMapper.toResponseList(customers);
 
     }
 
     // Buscar cliente por email
     @Transactional(readOnly = true)
-    public CustomerResponseDto findByEmail(String email) {
-        var customerEntity = customerRepository.findByEmailIgnoreCase(email)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com email: '" + email + "' não encontrado."));
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
-
-    }
-
-    // Inserir novo Cliente
-    @Transactional
-    public CustomerResponseDto create(CustomerRequestDto dto) {
-        if (customerRepository.existsByName(dto.getName())) {
-            throw new DuplicateElementException("Cliente com nome '" + dto.getName() + "' já existe");
+    public List<CustomerResponseDto> findByEmailContainingIgnoreCase(String email) {
+        var customers = customerRepository.findByEmailContainingIgnoreCase(email);
+        if (customers.isEmpty()) {
+            throw new ElementNotFoundException("Cliente com email: '" + email + "' não encontrado.");
         }
-        if (customerRepository.existsByLegalRepresentativeDocument(dto.getLegalRepresentativeDocument())) {
-            throw new DuplicateElementException("Cliente com documento: '" + dto.getLegalRepresentativeDocument() + "' ja existe");
-        }
-        var customerEntity = modelMapper.map(dto, CustomerEntity.class);
-
-        customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+        return customerMapper.toResponseList(customers);
     }
 
     // Atualizar dados do Cliente
     @Transactional
     public CustomerResponseDto update(Long id, CustomerRequestDto dto) {
-        var customerEntity = customerRepository.findById(id)
+        var customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+        customerMapper.updateCustomer(dto, customer);
 
-        customerEntity.setName(dto.getName());
-        customerEntity.setLegalRepresentative(dto.getLegalRepresentative());
-        customerEntity.setLegalRepresentativeDocument(dto.getLegalRepresentativeDocument());
-        customerEntity.setPhone(dto.getPhone());
-        customerEntity.setEmail(dto.getEmail());
-        customerEntity.setActive(dto.getActive());
-
-        customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+        var saved = customerRepository.save(customer);
+        return customerMapper.toResponse(saved);
     }
 
     // Atualizar dados do Cliente Parcialmente
     @Transactional
     public CustomerResponseDto partialUpdate(Long id, CustomerRequestDto dto) {
-        var customerEntity = customerRepository.findById(id)
+        var customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
 
-        customerEntity.setPhone(dto.getPhone());
-        customerEntity.setEmail(dto.getEmail());
+        customer.setPhone(dto.phone());
+        customer.setEmail(dto.email());
 
-        customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+        var saved = customerRepository.save(customer);
+        return customerMapper.toResponse(saved);
     }
 
     // Atualizar status do cliente
     @Transactional
     public CustomerResponseDto partialUpdateStatus(Long id, CustomerRequestDto dto) {
-        var customerEntity = customerRepository.findById(id)
+        var customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
 
-        customerEntity.setActive(dto.getActive());
+        customer.setActive(dto.active());
 
-        customerRepository.save(customerEntity);
-        return modelMapper.map(customerEntity, CustomerResponseDto.class);
+        var saved = customerRepository.save(customer);
+        return customerMapper.toResponse(saved);
     }
 
     // Deletar cliente
@@ -143,5 +149,4 @@ public class CustomerService {
                 .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
         customerEntity.delete(id);
     }
-
 }

@@ -1,6 +1,6 @@
 package com.devdioge.valhallafinance.service;
 
-import com.devdioge.valhallafinance.dto.BillRequestDto;
+import com.devdioge.valhallafinance.dto.bill.BillRequestDto;
 import com.devdioge.valhallafinance.model.BillEntity;
 import com.devdioge.valhallafinance.model.CustomerEntity;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
@@ -18,7 +18,6 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.springframework.ui.Model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

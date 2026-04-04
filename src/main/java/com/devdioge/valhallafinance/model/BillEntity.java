@@ -7,6 +7,8 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "bill")
@@ -26,14 +28,13 @@ public class BillEntity {
     @Column(nullable = false)
     private BigDecimal amount;
 
-    private LocalDate paymentDate;
-
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private BillingStatus status;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentMethod paymentMethod;
-
     @ManyToOne
     private CustomerEntity customer;
+
+    @OneToMany(mappedBy = "bill")
+    private List<PaymentEntity> payments = new ArrayList<>();
 }

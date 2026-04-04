@@ -1,12 +1,11 @@
 package com.devdioge.valhallafinance.controller;
 
-import com.devdioge.valhallafinance.dto.CustomerRequestDto;
-import com.devdioge.valhallafinance.dto.CustomerResponseDto;
+import com.devdioge.valhallafinance.dto.customer.CustomerRequestDto;
+import com.devdioge.valhallafinance.dto.customer.CustomerResponseDto;
 import com.devdioge.valhallafinance.service.CustomerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,18 +17,35 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/customer")
 @RequiredArgsConstructor
-@Tag(name = "Customer", description = "Gerenciamento de Clientes")
+@Tag(name = "1- Customer", description = "Operações de cliente")
 public class CustomerController {
 
     private final CustomerService customerService;
+
+    @Operation(summary = "Criar novo cliente")
+    @ApiResponse(responseCode = "201", description = "Cliente criado com sucesso")
+    @ApiResponse(responseCode = "404", description = "Cliente já existe", content = @Content)
+    @PostMapping
+    public ResponseEntity<CustomerResponseDto> create(@RequestBody @Valid CustomerRequestDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(customerService.create(dto));
+    }
 
     @Operation(summary = "Listar todos os Clientes ativo")
     @GetMapping
     public ResponseEntity<Page<CustomerResponseDto>> findAllByIsActive(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         Page<CustomerResponseDto> customerDto = customerService.findAllByIsActive(pageable);
+        return ResponseEntity.ok().body(customerDto);
+    }
+
+    @Operation(summary = "Listar todos os Clientes inativos")
+    @GetMapping("/inative")
+    public ResponseEntity<Page<CustomerResponseDto>> findAllByIsInative(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+        Page<CustomerResponseDto> customerDto = customerService.findAllByIsInative(pageable);
         return ResponseEntity.ok().body(customerDto);
     }
 
@@ -45,16 +61,16 @@ public class CustomerController {
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/name/{name}")
-    public ResponseEntity<CustomerResponseDto> findByName(@PathVariable String name) {
-        return ResponseEntity.ok(customerService.findByName(name));
+    public ResponseEntity<List<CustomerResponseDto>> findByName(@PathVariable String name) {
+        return ResponseEntity.ok(customerService.findByNameContainingIgnoreCase(name));
     }
 
     @Operation(summary = "Buscar Cliente por responsável legal")
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/legal-representative/{legalRepresentative}")
-    public ResponseEntity<CustomerResponseDto> findByLegalRepresentative(@PathVariable String legalRepresentative) {;
-        return ResponseEntity.ok(customerService.findByLegalRepresentative(legalRepresentative));
+    public ResponseEntity<List<CustomerResponseDto>> findByLegalRepresentative(@PathVariable String legalRepresentative) {;
+        return ResponseEntity.ok(customerService.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative));
     }
 
     @Operation(summary = "Buscar Cliente por documento do responsável legal")
@@ -69,24 +85,16 @@ public class CustomerController {
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/phone/{phone}")
-    public ResponseEntity<CustomerResponseDto> findByPhone(@RequestParam String phone) {
-        return ResponseEntity.ok(customerService.findByPhone(phone));
+    public ResponseEntity<List<CustomerResponseDto>> findByPhone(@PathVariable String phone) {
+        return ResponseEntity.ok(customerService.findByPhoneContainingIgnoreCase(phone));
     }
 
     @Operation(summary = "Buscar Cliente por e-mail")
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/email/{email}")
-    public ResponseEntity<CustomerResponseDto> findByEmail(@RequestParam String email) {
-        return ResponseEntity.ok(customerService.findByEmail(email));
-    }
-
-    @Operation(summary = "Criar novo cliente")
-    @ApiResponse(responseCode = "201", description = "Cliente criado com sucesso")
-    @ApiResponse(responseCode = "404", description = "Cliente já existe", content = @Content)
-    @PostMapping
-    public ResponseEntity<CustomerResponseDto> create(@RequestBody @Valid CustomerRequestDto dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(customerService.create(dto));
+    public ResponseEntity<List<CustomerResponseDto>> findByEmail(@PathVariable String email) {
+        return ResponseEntity.ok(customerService.findByEmailContainingIgnoreCase(email));
     }
 
     @Operation(summary = "Atualizar dados do Cliente")

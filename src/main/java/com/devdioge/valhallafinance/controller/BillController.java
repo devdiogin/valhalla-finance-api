@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -45,17 +46,15 @@ public class BillController {
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/{id}/billings")
     public ResponseEntity<List<BillResponseDto>> findByCustomerId(@PathVariable Long id) {
-        List<BillResponseDto> billResponseDtoList = billService.findByCustomerId(id);
-        return ResponseEntity.ok(billResponseDtoList);
+        return ResponseEntity.ok(billService.findByCustomerId(id));
     }
 
-    @Operation(summary = "Buscar faturas por método de pagamento")
+    @Operation(summary = "Buscar faturas pelo valor")
     @ApiResponse(responseCode = "200", description = "Faturas encontradas")
-    @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    @GetMapping("/payment-method/{paymentMethod}")
-    public ResponseEntity<List<BillResponseDto>> findByPaymentMethod(@PathVariable PaymentMethod paymentMethod) {
-        List<BillResponseDto> billResponseDtoList = billService.findByPaymentMethod(paymentMethod);
-        return ResponseEntity.ok(billResponseDtoList);
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
+    @GetMapping("/amount/{amount}")
+    public ResponseEntity<List<BillResponseDto>> findByAmount(@PathVariable BigDecimal amount) {
+        return ResponseEntity.ok(billService.findByAmount(amount));
     }
 
     @Operation(summary = "Buscar faturas por status")

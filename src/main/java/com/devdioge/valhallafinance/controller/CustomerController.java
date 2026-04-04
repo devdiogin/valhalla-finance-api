@@ -38,15 +38,13 @@ public class CustomerController {
     @Operation(summary = "Listar todos os Clientes ativo")
     @GetMapping
     public ResponseEntity<Page<CustomerResponseDto>> findAllByIsActive(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
-        Page<CustomerResponseDto> customerDto = customerService.findAllByIsActive(pageable);
-        return ResponseEntity.ok().body(customerDto);
+        return ResponseEntity.ok(customerService.findAllByIsActive(pageable));
     }
 
     @Operation(summary = "Listar todos os Clientes inativos")
     @GetMapping("/inative")
     public ResponseEntity<Page<CustomerResponseDto>> findAllByIsInative(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
-        Page<CustomerResponseDto> customerDto = customerService.findAllByIsInative(pageable);
-        return ResponseEntity.ok().body(customerDto);
+        return ResponseEntity.ok(customerService.findAllByIsInative(pageable));
     }
 
     @Operation(summary = "Buscar Clientes por ID")
@@ -127,6 +125,6 @@ public class CustomerController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         customerService.delete(id);
-        return  ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build();
     }
 }

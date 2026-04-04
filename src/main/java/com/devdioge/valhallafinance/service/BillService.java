@@ -4,15 +4,14 @@ import com.devdioge.valhallafinance.dto.bill.BillRequestDto;
 import com.devdioge.valhallafinance.dto.bill.BillResponseDto;
 import com.devdioge.valhallafinance.exception.ElementNotFoundException;
 import com.devdioge.valhallafinance.mapper.BillMapper;
-import com.devdioge.valhallafinance.model.BillEntity;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
-import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -66,12 +65,11 @@ public class BillService {
         return billMapper.toResponseList(billings);
     }
 
-    // Buscar faturamento por Metodo de pagamento
-    @Transactional(readOnly = true)
-    public List<BillResponseDto> findByPaymentMethod(PaymentMethod paymentMethod) {
-        var billings = billRepository.findByPaymentMethod(paymentMethod);
+    // Buscar faturas pelo valor
+    public List<BillResponseDto> findByAmount(BigDecimal amount) {
+        var billings = billRepository.findByAmount(amount);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("faturas com Metodo de Pagamento: '" + paymentMethod + "' Não encontrado.");
+            throw new ElementNotFoundException("Nenhuma fatura encontrada.");
         }
         return billMapper.toResponseList(billings);
     }

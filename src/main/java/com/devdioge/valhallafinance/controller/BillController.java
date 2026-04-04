@@ -25,6 +25,14 @@ public class BillController {
 
     private final BillService billService;
 
+    @Operation(summary = "Criar fatura para um cliente")
+    @ApiResponse(responseCode = "201", description = "Fatura criada com sucesso")
+    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
+    @PostMapping("/{id}/billings")
+    public ResponseEntity<BillResponseDto> create(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(billService.create(id, dto));
+    }
+
     @Operation(summary = "Listar todas faturas")
     @GetMapping
     public ResponseEntity<List<BillResponseDto>> findAll() {
@@ -68,19 +76,11 @@ public class BillController {
         return ResponseEntity.ok(billResponseDtoList);
     }
 
-    @Operation(summary = "Criar fatura para um cliente")
-    @ApiResponse(responseCode = "201", description = "Fatura criada com sucesso")
-    @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
-    @PostMapping("/{id}/billings")
-    public ResponseEntity<BillRequestDto> create(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(billService.create(id, dto));
-    }
-
     @Operation(summary = "Atualizar dados da fatura")
     @ApiResponse(responseCode = "200", description = "Fatura encontrada")
     @ApiResponse(responseCode = "404", description = "Fatura não encontrada", content = @Content)
     @PutMapping("/{id}")
-    public ResponseEntity<BillRequestDto> update(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
+    public ResponseEntity<BillResponseDto> update(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
         return ResponseEntity.ok( billService.update(id, dto));
     }
 
@@ -88,7 +88,7 @@ public class BillController {
     @ApiResponse(responseCode = "200", description = "Fatura encontrada")
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
     @PatchMapping("/{id}")
-    public ResponseEntity<BillRequestDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
+    public ResponseEntity<BillResponseDto> partialUpdate(@PathVariable Long id, @RequestBody @Valid BillRequestDto dto) {
         return ResponseEntity.ok(billService.partialUpdate(id, dto));
     }
 

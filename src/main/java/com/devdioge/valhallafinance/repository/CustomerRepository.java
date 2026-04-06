@@ -27,8 +27,8 @@ public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> 
 
     @Query("""
     SELECT c FROM CustomerEntity c
-    WHERE FUNCTION('DAY', c.paymentDate) = :day
-      AND FUNCTION('MONTH', c.paymentDate) = :month
+    WHERE FUNCTION('DAY', c.dateOfBirth) = :day
+      AND FUNCTION('MONTH', c.dateOfBirth) = :month
     """)
     List<CustomerEntity> findByDayAndMonth(
             @Param("day") Integer day,
@@ -37,7 +37,7 @@ public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> 
 
     @Query("""
     SELECT c FROM CustomerEntity c
-    WHERE FUNCTION('MONTH', c.paymentDate) = :month
+    WHERE FUNCTION('MONTH', c.dateOfBirth) = :month
     """)
     List<CustomerEntity> findByMonth(
             @Param("month") Integer month

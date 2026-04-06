@@ -3,6 +3,8 @@ package com.devdioge.valhallafinance.repository;
 import com.devdioge.valhallafinance.model.BillEntity;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.model.enums.PaymentMethod;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,13 +18,12 @@ public interface BillRepository extends JpaRepository<BillEntity, Long> {
     List<BillEntity> findByCustomerId(Long id);
     List<BillEntity> findByStatus(BillingStatus status);
     List<BillEntity> findByAmount(BigDecimal amount);
-
     List<BillEntity> findByDueDate(LocalDate dueDate);
 
     @Query("""
     SELECT b FROM BillEntity b
-    WHERE FUNCTION('DAY', b.paymentDate) = :day
-      AND FUNCTION('MONTH', b.paymentDate) = :month
+    WHERE FUNCTION('DAY', b.dueDate) = :day
+      AND FUNCTION('MONTH', b.dueDate) = :month
     """)
     List<BillEntity> findByDayAndMonth(
             @Param("day") Integer day,
@@ -31,7 +32,7 @@ public interface BillRepository extends JpaRepository<BillEntity, Long> {
 
     @Query("""
     SELECT b FROM BillEntity b
-    WHERE FUNCTION('MONTH', b.paymentDate) = :month
+    WHERE FUNCTION('MONTH', b.dueDate) = :month
     """)
     List<BillEntity> findByMonth(
             @Param("month") Integer month

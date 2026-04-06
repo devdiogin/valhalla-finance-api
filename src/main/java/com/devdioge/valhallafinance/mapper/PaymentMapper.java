@@ -4,9 +4,7 @@ import com.devdioge.valhallafinance.dto.payment.PaymentRequestDto;
 import com.devdioge.valhallafinance.dto.payment.PaymentResponseDto;
 import com.devdioge.valhallafinance.dto.payment.PaymentSummaryDto;
 import com.devdioge.valhallafinance.model.PaymentEntity;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -21,7 +19,10 @@ public interface PaymentMapper {
 
     List<PaymentResponseDto> toResponseList(List<PaymentEntity> payments);
 
-    void updatePayment(PaymentResponseDto dto, @MappingTarget PaymentEntity payment);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "bill", ignore = true)
+    void updatePayment(PaymentRequestDto dto, @MappingTarget PaymentEntity payment);
 
     PaymentSummaryDto toSummary(PaymentEntity payment);
 }

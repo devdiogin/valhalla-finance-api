@@ -8,6 +8,8 @@ import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import com.devdioge.valhallafinance.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,12 +48,12 @@ public class BillService {
 
     // Buscar todos faturamentos
     @Transactional(readOnly = true)
-    public List<BillResponseDto> findAll() {
-        var billings = billRepository.findAll();
+    public Page<BillResponseDto> findAll(Pageable pageable) {
+        var billings = billRepository.findAll(pageable).map(billMapper::toResponse);
         if (billings.isEmpty()) {
             throw new ElementNotFoundException("Nenhuma fatura encontrada");
         }
-        return billMapper.toResponseList(billings);
+        return billings;
     }
 
     // Buscar todos faturamento pelo Id do Cliente
@@ -148,8 +150,9 @@ public class BillService {
     // Deletar faturamento
     @Transactional
     public void delete(Long id) {
-        billRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Nenhuma fatura com Id: '" + id + " não encontrado"));
+        if (!billRepository.existsById(id)) {
+            throw new ElementNotFoundException("Nenhuma fatura com Id: '" + id + " não encontrado");
+        }
         billRepository.deleteById(id);
     }
 }

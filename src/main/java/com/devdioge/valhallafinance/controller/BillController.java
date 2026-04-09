@@ -88,7 +88,7 @@ public class BillController {
     @Operation(summary = "Buscar faturas por mes de vencimento")
     @ApiResponse(responseCode = "200", description = "Faturas encontradas")
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    @GetMapping("/day-month/{day}/{month}")
+    @GetMapping("/month/{month}")
     public ResponseEntity<List<BillResponseDto>> findByMonth(@PathVariable Integer month) {
         return ResponseEntity.ok(billService.findByMonth(month));
     }

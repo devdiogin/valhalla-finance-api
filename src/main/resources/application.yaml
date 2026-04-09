@@ -9,3 +9,19 @@ spring:
   server:
     error:
       include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+
+  #endpoint:
+   # health:
+    #  show-details: when_authorized
+
+info:
+  app:
+    name: Valhalla finance
+    version: 1.0.0
+    description: API para controle de alunos e suas respectivas faturas

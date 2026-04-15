@@ -42,8 +42,7 @@ public class BillService {
         bill.setStatus(BillingStatus.PENDING);
         bill.setCustomer(customer);
 
-        var saved = billRepository.save(bill);
-        return billMapper.toResponse(saved);
+        return billMapper.toResponse(billRepository.save(bill));
     }
 
     // Buscar todos faturamentos
@@ -62,9 +61,7 @@ public class BillService {
         if (!customerRepository.existsById(id)) {
             throw new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado.");
         }
-        var billings = billRepository.findByCustomerId(id);
-
-        return billMapper.toResponseList(billings);
+        return billMapper.toResponseList(billRepository.findByCustomerId(id));
     }
 
     // Buscar faturas pelo valor
@@ -127,8 +124,7 @@ public class BillService {
 
         billMapper.updateBill(dto, bill);
 
-        var saved = billRepository.save(bill);
-        return billMapper.toResponse(saved);
+        return billMapper.toResponse(billRepository.save(bill));
     }
 
     // Atualizar Dados Parcialmente (Status)
@@ -142,9 +138,7 @@ public class BillService {
         if (bill.getStatus() == BillingStatus.PAID) {
             nextBillsService.generationNextBills(bill);
         }
-        var saved = billRepository.save(bill);
-
-        return billMapper.toResponse(saved);
+        return billMapper.toResponse(billRepository.save(bill));
     }
 
     // Deletar faturamento

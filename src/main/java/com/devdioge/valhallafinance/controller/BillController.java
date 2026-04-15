@@ -3,7 +3,6 @@ package com.devdioge.valhallafinance.controller;
 import com.devdioge.valhallafinance.dto.bill.BillRequestDto;
 import com.devdioge.valhallafinance.dto.bill.BillResponseDto;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
-import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import com.devdioge.valhallafinance.service.BillService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -72,7 +71,7 @@ public class BillController {
     @Operation(summary = "Buscar faturas por data de vencimento")
     @ApiResponse(responseCode = "200", description = "Faturas encontradas")
     @ApiResponse(responseCode = "404", description = "Nenhuma fatura encontrada", content = @Content)
-    @GetMapping("/due-date/{month}/{year}")
+    @GetMapping("/due-date/{dueDate}")
     public ResponseEntity<List<BillResponseDto>> findByDueDate(@PathVariable LocalDate dueDate) {
         return ResponseEntity.ok(billService.findByDueDate(dueDate));
     }

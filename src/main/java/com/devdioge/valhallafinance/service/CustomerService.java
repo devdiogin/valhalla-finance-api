@@ -22,6 +22,8 @@ public class CustomerService {
     private final CustomerRepository customerRepository;
     private final CustomerMapper customerMapper;
 
+    private static final String CLIENTE_NAO_ENCONTRADO = "Cliente com ID: '%s' não encontrado";
+
     // Inserir novo Cliente
     @Transactional
     public CustomerResponseDto create(CustomerRequestDto dto) {
@@ -29,13 +31,12 @@ public class CustomerService {
             throw new DuplicateElementException("Cliente com nome '" + dto.name() + "' já existe");
         }
         if (customerRepository.existsByLegalRepresentativeDocument(dto.legalRepresentativeDocument())) {
-            throw new DuplicateElementException("Cliente com documento: '" + dto.legalRepresentativeDocument() + "' ja existe");
+            throw new DuplicateElementException("Cliente com documento: '" + dto.legalRepresentativeDocument() + "' já existe");
         }
         var customer = customerMapper.toEntity(dto);
         customer.setActive(true);
 
-        var saved = customerRepository.save(customer);
-        return customerMapper.toResponse(saved);
+        return customerMapper.toResponse(customerRepository.save(customer));
     }
 
     // Buscar todos Clientes ativos
@@ -54,7 +55,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerResponseDto findById(Long id) {
         var customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' nao encontrado"));;
+                .orElseThrow(() -> new ElementNotFoundException(String.format(CLIENTE_NAO_ENCONTRADO, id)));
         return customerMapper.toResponse(customer);
     }
 
@@ -143,43 +144,40 @@ public class CustomerService {
     @Transactional
     public CustomerResponseDto update(Long id, CustomerRequestDto dto) {
         var customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException(String.format(CLIENTE_NAO_ENCONTRADO, id)));
         customerMapper.updateCustomer(dto, customer);
 
-        var saved = customerRepository.save(customer);
-        return customerMapper.toResponse(saved);
+        return customerMapper.toResponse(customerRepository.save(customer));
     }
 
     // Atualizar dados do Cliente Parcialmente
     @Transactional
     public CustomerResponseDto partialUpdate(Long id, CustomerRequestDto dto) {
         var customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException(String.format(CLIENTE_NAO_ENCONTRADO, id)));
 
         customer.setPhone(dto.phone());
         customer.setEmail(dto.email());
 
-        var saved = customerRepository.save(customer);
-        return customerMapper.toResponse(saved);
+        return customerMapper.toResponse(customerRepository.save(customer));
     }
 
     // Atualizar status do cliente
     @Transactional
     public CustomerResponseDto partialUpdateStatus(Long id, CustomerRequestDto dto) {
         var customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException(String.format(CLIENTE_NAO_ENCONTRADO, id)));
 
         customer.setActive(dto.active());
 
-        var saved = customerRepository.save(customer);
-        return customerMapper.toResponse(saved);
+        return customerMapper.toResponse(customerRepository.save(customer));
     }
 
     // Deletar cliente
     @Transactional
     public void delete(Long id) {
         var customerEntity = customerRepository.findById(id)
-                .orElseThrow(() -> new ElementNotFoundException("Cliente com ID: '" + id + "' não encontrado"));
+                .orElseThrow(() -> new ElementNotFoundException(String.format(CLIENTE_NAO_ENCONTRADO, id)));
         customerEntity.delete(id);
     }
 }

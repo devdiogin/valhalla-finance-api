@@ -1,7 +1,6 @@
 package com.devdioge.valhallafinance.model;
 
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
-import com.devdioge.valhallafinance.model.enums.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.*;
 

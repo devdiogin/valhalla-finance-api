@@ -4,7 +4,6 @@ import com.devdioge.valhallafinance.model.BillEntity;
 import com.devdioge.valhallafinance.model.enums.BillingStatus;
 import com.devdioge.valhallafinance.repository.BillRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @RequiredArgsConstructor

@@ -17,7 +17,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.net.Inet4Address;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -93,7 +92,7 @@ public class CustomerController {
     @ApiResponse(responseCode = "200", description = "Cliente encontrado")
     @ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = @Content)
     @GetMapping("/legal-representative/{legalRepresentative}")
-    public ResponseEntity<List<CustomerResponseDto>> findByLegalRepresentative(@PathVariable String legalRepresentative) {;
+    public ResponseEntity<List<CustomerResponseDto>> findByLegalRepresentative(@PathVariable String legalRepresentative) {
         return ResponseEntity.ok(customerService.findByLegalRepresentativeContainingIgnoreCase(legalRepresentative));
     }
 

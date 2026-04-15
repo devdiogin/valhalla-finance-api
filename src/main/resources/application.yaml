@@ -5,23 +5,44 @@ spring:
   profiles:
     active: test
 
-  # evita expor stacktrace nas respostas
-  server:
-    error:
-      include-stacktrace: never
+# evita expor stacktrace nas respostas
+server:
+  error:
+    include-stacktrace: never
 
+# actuator - expõe endpoint prometheus
 management:
   endpoints:
     web:
       exposure:
-        include: health, info, metrics
+        include: health,info,prometheus,logfile
+  endpoint:
+    health:
+      show-details: always
 
-  #endpoint:
-   # health:
-    #  show-details: when_authorized
+    # Point logfile endpoint to the same application log file
+    logfile:
+      external-file: logs/application.log
 
-info:
-  app:
-    name: Valhalla finance
-    version: 1.0.0
-    description: API para controle de alunos e suas respectivas faturas
+  # Management (actuator) security - credentials used by Prometheus to scrape
+  security:
+    username: prometheus
+    password: prometheus
+
+  # Micrometer prometheus (micrometer registry is on the classpath)
+  prometheus:
+    metrics:
+      export:
+        enable: true
+
+  # Tag application name
+  metrics:
+    tags:
+      application: prometheus-grafana
+
+# Logging
+logging:
+  file:
+    name: logs/application.log
+  level:
+    root: INFO

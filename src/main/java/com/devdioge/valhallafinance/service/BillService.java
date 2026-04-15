@@ -26,6 +26,8 @@ public class BillService {
     private final BillMapper billMapper;
     private final NextBillsService nextBillsService;
 
+    private static final String COBRANCA_NAO_ENCONTRADA = "Nenhuma cobrança encontrada";
+
     // Criar faturamento pelo id da pessoa
     @Transactional
     public BillResponseDto create(Long id, BillRequestDto dto) {
@@ -69,7 +71,7 @@ public class BillService {
     public List<BillResponseDto> findByAmount(BigDecimal amount) {
         var billings = billRepository.findByAmount(amount);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura encontrada.");
+            throw new ElementNotFoundException(COBRANCA_NAO_ENCONTRADA);
         }
         return billMapper.toResponseList(billings);
     }
@@ -79,7 +81,7 @@ public class BillService {
     public List<BillResponseDto> findByStatus(BillingStatus status) {
         var billings = billRepository.findByStatus(status);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("faturas com Status: '" + status + "' Não encontrada.");
+            throw new ElementNotFoundException(COBRANCA_NAO_ENCONTRADA);
         }
         return billMapper.toResponseList(billings);
     }
@@ -89,7 +91,7 @@ public class BillService {
     public List<BillResponseDto> findByDueDate(LocalDate dueDate) {
         var billings = billRepository.findByDueDate(dueDate);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura encontrada: '" + dueDate);
+            throw new ElementNotFoundException(COBRANCA_NAO_ENCONTRADA);
         }
         return billMapper.toResponseList(billings);
     }
@@ -100,7 +102,7 @@ public class BillService {
     public List<BillResponseDto> findByDayAndMonth(Integer day, Integer month) {
         var billings = billRepository.findByDayAndMonth(day, month);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura encontrada");
+            throw new ElementNotFoundException(COBRANCA_NAO_ENCONTRADA);
         }
         return billMapper.toResponseList(billings);
     }
@@ -111,7 +113,7 @@ public class BillService {
     public List<BillResponseDto> findByMonth(Integer month) {
         var billings = billRepository.findByMonth(month);
         if (billings.isEmpty()) {
-            throw new ElementNotFoundException("Nenhuma fatura encontrada");
+            throw new ElementNotFoundException(COBRANCA_NAO_ENCONTRADA);
         }
         return billMapper.toResponseList(billings);
     }

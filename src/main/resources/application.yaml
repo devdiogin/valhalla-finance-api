@@ -46,3 +46,9 @@ logging:
     name: logs/application.log
   level:
     root: INFO
+
+# Secret key da aplicação
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:GABY-CANAPIM-SECRET-KEY}

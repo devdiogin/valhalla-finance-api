@@ -65,5 +65,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 
+    @ExceptionHandler(org.springframework.security.authentication.BadCredentialsException.class)
+    public ResponseEntity<ResponseError> handleBadCredentials(Exception e) {
+        var response = new ResponseError(
+                LocalDateTime.now(),
+                HttpStatus.UNAUTHORIZED,
+                "Login ou senha inválidos"
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+    }
+
 }
 
